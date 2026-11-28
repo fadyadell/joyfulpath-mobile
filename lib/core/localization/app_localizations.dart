@@ -230,6 +230,282 @@ abstract class AppLocalizations {
   /// **'إضافة حساب'**
   String get addAccount;
 
+  /// No description provided for @retry.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب تاني'**
+  String get retry;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء ده هيتضاف قريب'**
+  String get comingSoon;
+
+  /// No description provided for @save.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get save;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ البيانات'**
+  String get profileSaved;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير كلمة المرور'**
+  String get changePassword;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية'**
+  String get currentPassword;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الجديدة'**
+  String get newPassword;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد كلمة المرور الجديدة'**
+  String get confirmPassword;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير كلمة المرور'**
+  String get passwordChanged;
+
+  /// No description provided for @mustChangePassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّر كلمة المرور المؤقتة علشان تكمل'**
+  String get mustChangePassword;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'لازم {min} حروف على الأقل'**
+  String passwordTooShort(int min);
+
+  /// No description provided for @passwordSame.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار كلمة مرور مختلفة عن الحالية'**
+  String get passwordSame;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتين المرور مش زي بعض'**
+  String get passwordMismatch;
+
+  /// No description provided for @errCurrentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية غلط'**
+  String get errCurrentPassword;
+
+  /// No description provided for @errEmailTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد ده مستخدم قبل كده'**
+  String get errEmailTaken;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب بريد صحيح'**
+  String get invalidEmail;
+
+  /// No description provided for @displayName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الظاهر'**
+  String get displayName;
+
+  /// No description provided for @firstName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الأول'**
+  String get firstName;
+
+  /// No description provided for @lastName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم العائلة'**
+  String get lastName;
+
+  /// No description provided for @email.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get email;
+
+  /// No description provided for @phone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم التليفون'**
+  String get phone;
+
+  /// No description provided for @address.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان'**
+  String get address;
+
+  /// No description provided for @school.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدرسة'**
+  String get school;
+
+  /// No description provided for @schoolYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'السنة الدراسية'**
+  String get schoolYear;
+
+  /// No description provided for @navDashboard.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get navDashboard;
+
+  /// No description provided for @navUsers.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستخدمين'**
+  String get navUsers;
+
+  /// No description provided for @navClasses.
+  ///
+  /// In ar, this message translates to:
+  /// **'فصول مدارس الأحد'**
+  String get navClasses;
+
+  /// No description provided for @navStudents.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخدومين'**
+  String get navStudents;
+
+  /// No description provided for @navFamilies.
+  ///
+  /// In ar, this message translates to:
+  /// **'العائلات'**
+  String get navFamilies;
+
+  /// No description provided for @navLessons.
+  ///
+  /// In ar, this message translates to:
+  /// **'دروس مدارس الأحد'**
+  String get navLessons;
+
+  /// No description provided for @navTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام'**
+  String get navTasks;
+
+  /// No description provided for @navQuizzes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاختبارات'**
+  String get navQuizzes;
+
+  /// No description provided for @navAttendance.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الحضور'**
+  String get navAttendance;
+
+  /// No description provided for @navEvents.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسبات الكنيسة'**
+  String get navEvents;
+
+  /// No description provided for @navGames.
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز الألعاب والتعليم'**
+  String get navGames;
+
+  /// No description provided for @navStore.
+  ///
+  /// In ar, this message translates to:
+  /// **'متجر البركات'**
+  String get navStore;
+
+  /// No description provided for @navRewards.
+  ///
+  /// In ar, this message translates to:
+  /// **'البركات'**
+  String get navRewards;
+
+  /// No description provided for @navGamification.
+  ///
+  /// In ar, this message translates to:
+  /// **'البركات والتقدم'**
+  String get navGamification;
+
+  /// No description provided for @navPrayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات الصلاة'**
+  String get navPrayers;
+
+  /// No description provided for @navLeaderboard.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب المخدومين'**
+  String get navLeaderboard;
+
+  /// No description provided for @navBadges.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشارات'**
+  String get navBadges;
+
+  /// No description provided for @navProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدم'**
+  String get navProgress;
+
+  /// No description provided for @navReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقارير التقدم'**
+  String get navReports;
+
+  /// No description provided for @navAnalytics.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحليلات'**
+  String get navAnalytics;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف الشخصي'**
+  String get navProfile;
+
+  /// No description provided for @navMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get navMore;
+
   /// No description provided for @welcome.
   ///
   /// In ar, this message translates to:

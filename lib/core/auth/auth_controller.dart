@@ -115,6 +115,32 @@ class AuthController extends Notifier<AuthState> {
     );
   }
 
+  /// Persists changes to a saved account's user, which may no longer be the
+  /// active one by the time a request returns.
+  Future<void> updateUser(
+    String userId, {
+    String? displayName,
+    bool? forcePasswordChange,
+  }) async {
+    for (final s in state.accounts) {
+      if (s.user.id != userId) continue;
+      final updated = Session(
+        accessToken: s.accessToken,
+        user: s.user.copyWith(
+            displayName: displayName,
+            forcePasswordChange: forcePasswordChange),
+      );
+      final active = state.session?.user.id == userId;
+      await _store.save(updated, makeActive: active);
+      state = AuthState(
+        status: state.status,
+        session: active ? updated : state.session,
+        accounts: await _store.loadAll(),
+      );
+      return;
+    }
+  }
+
   Future<void> _drop(Session session, {bool expired = false}) async {
     await _store.remove(session.user.id);
     final remaining = await _store.loadAll();

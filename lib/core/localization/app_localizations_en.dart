@@ -76,6 +76,146 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addAccount => 'Add account';
 
   @override
+  String get retry => 'Try again';
+
+  @override
+  String get comingSoon => 'This section is coming soon';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get confirmPassword => 'Confirm new password';
+
+  @override
+  String get passwordChanged => 'Password changed';
+
+  @override
+  String get mustChangePassword => 'Change your temporary password to continue';
+
+  @override
+  String passwordTooShort(int min) {
+    return 'Use at least $min characters';
+  }
+
+  @override
+  String get passwordSame => 'Choose a password different from the current one';
+
+  @override
+  String get passwordMismatch => 'The passwords do not match';
+
+  @override
+  String get errCurrentPassword => 'The current password is wrong';
+
+  @override
+  String get errEmailTaken => 'This email is already used';
+
+  @override
+  String get invalidEmail => 'Enter a valid email';
+
+  @override
+  String get displayName => 'Display name';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get lastName => 'Last name';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get school => 'School';
+
+  @override
+  String get schoolYear => 'School year';
+
+  @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navUsers => 'Users';
+
+  @override
+  String get navClasses => 'Classes';
+
+  @override
+  String get navStudents => 'Children';
+
+  @override
+  String get navFamilies => 'Families';
+
+  @override
+  String get navLessons => 'Sunday School Lessons';
+
+  @override
+  String get navTasks => 'Tasks';
+
+  @override
+  String get navQuizzes => 'Quizzes';
+
+  @override
+  String get navAttendance => 'Attendance';
+
+  @override
+  String get navEvents => 'Events';
+
+  @override
+  String get navGames => 'Learning Hub';
+
+  @override
+  String get navStore => 'Blessing Store';
+
+  @override
+  String get navRewards => 'Blessings';
+
+  @override
+  String get navGamification => 'Rewards & Progress';
+
+  @override
+  String get navPrayers => 'Prayer Requests';
+
+  @override
+  String get navLeaderboard => 'Leaderboard';
+
+  @override
+  String get navBadges => 'Badges';
+
+  @override
+  String get navProgress => 'Progress';
+
+  @override
+  String get navReports => 'Progress Reports';
+
+  @override
+  String get navAnalytics => 'Analytics';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get navMore => 'More';
+
+  @override
   String welcome(String name) {
     return 'Welcome, $name';
   }

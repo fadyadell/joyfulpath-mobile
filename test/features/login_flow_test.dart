@@ -1,31 +1,11 @@
 import 'dart:convert';
 
-import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:joyfulpath_mobile/app.dart';
-import 'package:joyfulpath_mobile/core/api/api_client.dart';
-import 'package:joyfulpath_mobile/core/auth/auth_controller.dart';
 import 'package:joyfulpath_mobile/core/auth/user_role.dart';
 
+import '../helpers/app.dart';
 import '../helpers/fakes.dart';
-
-Widget appWith(MemorySessionStore store, FakeAdapter adapter) => ProviderScope(
-      overrides: [
-        sessionStoreProvider.overrideWithValue(store),
-        apiClientProvider.overrideWith((ref) => ApiClient(
-              tokenReader: () =>
-                  ref.read(authControllerProvider).session?.accessToken,
-              onUnauthorized: () => ref
-                  .read(authControllerProvider.notifier)
-                  .expireActiveSession(),
-              dio: Dio(BaseOptions(baseUrl: 'http://test/api'))
-                ..httpClientAdapter = adapter,
-            )),
-      ],
-      child: const JoyfulPathApp(),
-    );
 
 void main() {
   testWidgets('shows the login screen in Arabic RTL when signed out',
@@ -81,8 +61,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('أهلاً يا Name ${role.wire}'), findsOneWidget);
-      expect(find.byKey(const Key('role-label')), findsOneWidget);
-      expect(find.text(role.wire), findsOneWidget);
+      final label = tester.widget<Text>(find.byKey(const Key('role-label')));
+      expect(label.data, isNot(role.wire)); // localized, not the API value
     });
   }
 

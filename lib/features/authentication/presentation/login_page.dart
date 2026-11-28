@@ -5,6 +5,9 @@ import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/user_role.dart';
 import '../../../core/localization/app_localizations.dart';
 import '../../../core/utils/error_text.dart';
+import '../../../core/utils/role_label.dart';
+import '../../../shared/widgets/state_views.dart';
+import '../../../shared/widgets/tactile_button.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -52,14 +55,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     }
   }
 
-  String _roleLabel(AppLocalizations l, UserRole r) => switch (r) {
-        UserRole.priest => l.rolePriest,
-        UserRole.admin => l.roleAdmin,
-        UserRole.instructor => l.roleInstructor,
-        UserRole.parent => l.roleParent,
-        UserRole.student => l.roleStudent,
-      };
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -86,8 +81,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 24),
                     if (expired && _error == null)
-                      _Banner(text: l10n.sessionExpired),
-                    if (_error != null) _Banner(text: _error!, isError: true),
+                      MessageBanner(text: l10n.sessionExpired),
+                    if (_error != null) MessageBanner(text: _error!, isError: true),
                     TextFormField(
                       controller: _username,
                       enabled: !_busy,
@@ -127,22 +122,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             value: null, child: Text(l10n.roleAny)),
                         for (final r in UserRole.values)
                           DropdownMenuItem(
-                              value: r, child: Text(_roleLabel(l10n, r))),
+                              value: r, child: Text(roleLabel(l10n, r))),
                       ],
                       onChanged:
                           _busy ? null : (v) => setState(() => _role = v),
                     ),
                     const SizedBox(height: 24),
-                    FilledButton(
-                      onPressed: _busy ? null : _submit,
-                      child: _busy
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child:
-                                  CircularProgressIndicator(strokeWidth: 2))
-                          : Text(l10n.signIn),
-                    ),
+                    TactileButton(
+                        label: l10n.signIn, loading: _busy, onPressed: _submit),
                   ],
                 ),
               ),
@@ -150,30 +137,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _Banner extends StatelessWidget {
-  const _Banner({required this.text, this.isError = false});
-  final String text;
-  final bool isError;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: isError ? scheme.errorContainer : scheme.secondaryContainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(text,
-          style: TextStyle(
-              color: isError
-                  ? scheme.onErrorContainer
-                  : scheme.onSecondaryContainer)),
     );
   }
 }

@@ -76,6 +76,146 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addAccount => 'إضافة حساب';
 
   @override
+  String get retry => 'جرّب تاني';
+
+  @override
+  String get comingSoon => 'الجزء ده هيتضاف قريب';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get profileSaved => 'تم حفظ البيانات';
+
+  @override
+  String get changePassword => 'تغيير كلمة المرور';
+
+  @override
+  String get currentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get newPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get confirmPassword => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get passwordChanged => 'تم تغيير كلمة المرور';
+
+  @override
+  String get mustChangePassword => 'غيّر كلمة المرور المؤقتة علشان تكمل';
+
+  @override
+  String passwordTooShort(int min) {
+    return 'لازم $min حروف على الأقل';
+  }
+
+  @override
+  String get passwordSame => 'اختار كلمة مرور مختلفة عن الحالية';
+
+  @override
+  String get passwordMismatch => 'كلمتين المرور مش زي بعض';
+
+  @override
+  String get errCurrentPassword => 'كلمة المرور الحالية غلط';
+
+  @override
+  String get errEmailTaken => 'البريد ده مستخدم قبل كده';
+
+  @override
+  String get invalidEmail => 'اكتب بريد صحيح';
+
+  @override
+  String get displayName => 'الاسم الظاهر';
+
+  @override
+  String get firstName => 'الاسم الأول';
+
+  @override
+  String get lastName => 'اسم العائلة';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get phone => 'رقم التليفون';
+
+  @override
+  String get address => 'العنوان';
+
+  @override
+  String get school => 'المدرسة';
+
+  @override
+  String get schoolYear => 'السنة الدراسية';
+
+  @override
+  String get navDashboard => 'الرئيسية';
+
+  @override
+  String get navUsers => 'المستخدمين';
+
+  @override
+  String get navClasses => 'فصول مدارس الأحد';
+
+  @override
+  String get navStudents => 'المخدومين';
+
+  @override
+  String get navFamilies => 'العائلات';
+
+  @override
+  String get navLessons => 'دروس مدارس الأحد';
+
+  @override
+  String get navTasks => 'المهام';
+
+  @override
+  String get navQuizzes => 'الاختبارات';
+
+  @override
+  String get navAttendance => 'تسجيل الحضور';
+
+  @override
+  String get navEvents => 'مناسبات الكنيسة';
+
+  @override
+  String get navGames => 'مركز الألعاب والتعليم';
+
+  @override
+  String get navStore => 'متجر البركات';
+
+  @override
+  String get navRewards => 'البركات';
+
+  @override
+  String get navGamification => 'البركات والتقدم';
+
+  @override
+  String get navPrayers => 'طلبات الصلاة';
+
+  @override
+  String get navLeaderboard => 'ترتيب المخدومين';
+
+  @override
+  String get navBadges => 'الشارات';
+
+  @override
+  String get navProgress => 'التقدم';
+
+  @override
+  String get navReports => 'تقارير التقدم';
+
+  @override
+  String get navAnalytics => 'التحليلات';
+
+  @override
+  String get navProfile => 'الملف الشخصي';
+
+  @override
+  String get navMore => 'المزيد';
+
+  @override
   String welcome(String name) {
     return 'أهلاً يا $name';
   }

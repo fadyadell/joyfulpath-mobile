@@ -4,26 +4,51 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/authentication/presentation/login_page.dart';
 import '../../features/dashboard/role_home_page.dart';
+import '../../features/profile/presentation/change_password_page.dart';
+import '../../features/profile/presentation/profile_page.dart';
+import '../../features/shell/app_shell.dart';
+import '../../shared/widgets/state_views.dart';
 import '../auth/auth_controller.dart';
+import '../auth/user_role.dart';
+import '../localization/app_localizations.dart';
+import 'nav_items.dart';
 
 abstract class Routes {
   static const splash = '/';
   static const login = '/login';
   static const home = '/home';
+  static const profile = '/profile';
+  static const changePassword = '/change-password';
 }
 
 /// Route guard: restoring -> splash, signed out -> login, signed in -> home
-/// (never the login page). The backend still enforces every permission.
-String? authRedirect(AuthStatus status, String location) {
+/// (never the login page). A temporary password must be changed first, and
+/// sections outside the role's menu fall back to home. The backend still
+/// enforces every permission.
+String? authRedirect(
+  AuthStatus status,
+  String location, {
+  bool mustChangePassword = false,
+  UserRole? role,
+}) {
   switch (status) {
     case AuthStatus.restoring:
       return location == Routes.splash ? null : Routes.splash;
     case AuthStatus.signedOut:
       return location == Routes.login ? null : Routes.login;
     case AuthStatus.signedIn:
-      return (location == Routes.login || location == Routes.splash)
-          ? Routes.home
-          : null;
+      if (mustChangePassword) {
+        return location == Routes.changePassword ? null : Routes.changePassword;
+      }
+      if (location == Routes.login || location == Routes.splash) {
+        return Routes.home;
+      }
+      if (role != null &&
+          location.startsWith('/section/') &&
+          !sectionsFor(role).any((s) => s.path == location)) {
+        return Routes.home;
+      }
+      return null;
   }
 }
 
@@ -35,16 +60,42 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: Routes.splash,
     refreshListenable: refresh,
-    redirect: (context, state) => authRedirect(
-        ref.read(authControllerProvider).status, state.matchedLocation),
+    redirect: (context, state) {
+      final auth = ref.read(authControllerProvider);
+      return authRedirect(
+        auth.status,
+        state.matchedLocation,
+        mustChangePassword: auth.session?.user.forcePasswordChange ?? false,
+        role: auth.session?.user.role,
+      );
+    },
     routes: [
       GoRoute(
         path: Routes.splash,
-        builder: (_, _) =>
-            const Scaffold(body: Center(child: CircularProgressIndicator())),
+        builder: (_, _) => const Scaffold(body: LoadingView()),
       ),
       GoRoute(path: Routes.login, builder: (_, _) => const LoginPage()),
-      GoRoute(path: Routes.home, builder: (_, _) => const RoleHomePage()),
+      GoRoute(
+        path: Routes.changePassword,
+        builder: (_, _) => const ChangePasswordPage(),
+      ),
+      ShellRoute(
+        builder: (_, state, child) =>
+            AppShell(location: state.uri.path, child: child),
+        routes: [
+          GoRoute(path: Routes.home, builder: (_, _) => const RoleHomePage()),
+          GoRoute(
+              path: Routes.profile, builder: (_, _) => const ProfilePage()),
+          // Placeholder until each section's phase builds it.
+          GoRoute(
+            path: '/section/:name',
+            builder: (context, _) => EmptyView(
+              icon: Icons.construction,
+              message: AppLocalizations.of(context).comingSoon,
+            ),
+          ),
+        ],
+      ),
     ],
   );
 });

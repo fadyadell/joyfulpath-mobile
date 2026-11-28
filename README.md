@@ -23,10 +23,15 @@ secondary.
 See `docs/API_CONTRACT.md` for the verified backend contract and the gaps.
 
 ## Status
+Phase 3 done: shared button and loading/empty/error states, bottom navigation per
+role, profile editing, change password (forced for temporary passwords). Other
+sections show a "coming soon" placeholder.
+
 Phase 2 done: colors, radii, shadows and fonts (Cairo, Inter) taken from the web
 app (`lib/core/theme`). Light mode only, as on the web.
 
 Phase 1 done: project, architecture, API client, secure session storage,
 login/logout, persistent login, 401 handling, account switching (store +
 controller), route guard, ar/en localization scaffold.
-Next: Phase 3 (shared widgets and role navigation), then role dashboards.
+Next: Phase 4 (role dashboards). Not done yet: the web's "complete profile" step
+for new students.
