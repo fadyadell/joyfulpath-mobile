@@ -618,6 +618,111 @@ class AppLocalizationsAr extends AppLocalizations {
   String get playAgain => 'العب تاني';
 
   @override
+  String get newEvent => 'مناسبة جديدة';
+
+  @override
+  String get eventType => 'النوع';
+
+  @override
+  String get evService => 'خدمة';
+
+  @override
+  String get evCamp => 'معسكر';
+
+  @override
+  String get evCeremony => 'احتفال';
+
+  @override
+  String get evTraining => 'تدريب';
+
+  @override
+  String get evOther => 'أخرى';
+
+  @override
+  String get date => 'التاريخ';
+
+  @override
+  String get startTime => 'من الساعة (مثلاً 10:00)';
+
+  @override
+  String get endTime => 'لحد الساعة';
+
+  @override
+  String get location => 'المكان';
+
+  @override
+  String get capacity => 'العدد';
+
+  @override
+  String get publicEvent => 'ظاهرة للمخدومين وأولياء الأمور';
+
+  @override
+  String get attend => 'هحضر';
+
+  @override
+  String get cancelAttend => 'إلغاء الحضور';
+
+  @override
+  String get full => 'كامل العدد';
+
+  @override
+  String get newPrayer => 'طلبة صلاة جديدة';
+
+  @override
+  String get prayerText => 'نصلي من أجل إيه؟';
+
+  @override
+  String get privatePrayer => 'خاصة (للخدام فقط)';
+
+  @override
+  String get answered => 'اتصلّى من أجلها';
+
+  @override
+  String get markAnswered => 'تعليم إنه اتصلّى';
+
+  @override
+  String get reply => 'رد';
+
+  @override
+  String get newUser => 'مستخدم جديد';
+
+  @override
+  String get role => 'الدور';
+
+  @override
+  String get resetPassword => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get activate => 'تفعيل';
+
+  @override
+  String get disable => 'إيقاف';
+
+  @override
+  String get disabled => 'موقوف';
+
+  @override
+  String get family => 'العيلة';
+
+  @override
+  String get averageXp => 'متوسط الخبرة';
+
+  @override
+  String get progressTitle => 'تقدم الفصول';
+
+  @override
+  String get instructorsReport => 'الخدام';
+
+  @override
+  String get tasksCompleted => 'مهام مكتملة';
+
+  @override
+  String get quizAverage => 'متوسط الاختبارات %';
+
+  @override
+  String get achievements => 'الإنجازات';
+
+  @override
   String welcome(String name) {
     return 'أهلاً يا $name';
   }

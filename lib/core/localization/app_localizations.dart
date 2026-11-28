@@ -1310,6 +1310,216 @@ abstract class AppLocalizations {
   /// **'العب تاني'**
   String get playAgain;
 
+  /// No description provided for @newEvent.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسبة جديدة'**
+  String get newEvent;
+
+  /// No description provided for @eventType.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get eventType;
+
+  /// No description provided for @evService.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة'**
+  String get evService;
+
+  /// No description provided for @evCamp.
+  ///
+  /// In ar, this message translates to:
+  /// **'معسكر'**
+  String get evCamp;
+
+  /// No description provided for @evCeremony.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتفال'**
+  String get evCeremony;
+
+  /// No description provided for @evTraining.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدريب'**
+  String get evTraining;
+
+  /// No description provided for @evOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get evOther;
+
+  /// No description provided for @date.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get date;
+
+  /// No description provided for @startTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الساعة (مثلاً 10:00)'**
+  String get startTime;
+
+  /// No description provided for @endTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحد الساعة'**
+  String get endTime;
+
+  /// No description provided for @location.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان'**
+  String get location;
+
+  /// No description provided for @capacity.
+  ///
+  /// In ar, this message translates to:
+  /// **'العدد'**
+  String get capacity;
+
+  /// No description provided for @publicEvent.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظاهرة للمخدومين وأولياء الأمور'**
+  String get publicEvent;
+
+  /// No description provided for @attend.
+  ///
+  /// In ar, this message translates to:
+  /// **'هحضر'**
+  String get attend;
+
+  /// No description provided for @cancelAttend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحضور'**
+  String get cancelAttend;
+
+  /// No description provided for @full.
+  ///
+  /// In ar, this message translates to:
+  /// **'كامل العدد'**
+  String get full;
+
+  /// No description provided for @newPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبة صلاة جديدة'**
+  String get newPrayer;
+
+  /// No description provided for @prayerText.
+  ///
+  /// In ar, this message translates to:
+  /// **'نصلي من أجل إيه؟'**
+  String get prayerText;
+
+  /// No description provided for @privatePrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'خاصة (للخدام فقط)'**
+  String get privatePrayer;
+
+  /// No description provided for @answered.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصلّى من أجلها'**
+  String get answered;
+
+  /// No description provided for @markAnswered.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليم إنه اتصلّى'**
+  String get markAnswered;
+
+  /// No description provided for @reply.
+  ///
+  /// In ar, this message translates to:
+  /// **'رد'**
+  String get reply;
+
+  /// No description provided for @newUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستخدم جديد'**
+  String get newUser;
+
+  /// No description provided for @role.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور'**
+  String get role;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تعيين كلمة المرور'**
+  String get resetPassword;
+
+  /// No description provided for @activate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل'**
+  String get activate;
+
+  /// No description provided for @disable.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف'**
+  String get disable;
+
+  /// No description provided for @disabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوف'**
+  String get disabled;
+
+  /// No description provided for @family.
+  ///
+  /// In ar, this message translates to:
+  /// **'العيلة'**
+  String get family;
+
+  /// No description provided for @averageXp.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط الخبرة'**
+  String get averageXp;
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدم الفصول'**
+  String get progressTitle;
+
+  /// No description provided for @instructorsReport.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدام'**
+  String get instructorsReport;
+
+  /// No description provided for @tasksCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام مكتملة'**
+  String get tasksCompleted;
+
+  /// No description provided for @quizAverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط الاختبارات %'**
+  String get quizAverage;
+
+  /// No description provided for @achievements.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنجازات'**
+  String get achievements;
+
   /// No description provided for @welcome.
   ///
   /// In ar, this message translates to:

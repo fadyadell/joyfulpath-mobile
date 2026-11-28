@@ -3,15 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/attendance/attendance_page.dart';
 import '../../features/classes/classes_page.dart';
 import '../../features/dashboard/role_home_page.dart';
+import '../../features/events/events_page.dart';
 import '../../features/games/games_page.dart';
 import '../../features/gamification/gamification_pages.dart';
 import '../../features/lessons/lessons_page.dart';
+import '../../features/prayers/prayers_page.dart';
 import '../../features/quizzes/quizzes_page.dart';
+import '../../features/reports/reports_pages.dart';
 import '../../features/store/store_page.dart';
 import '../../features/students/students_page.dart';
 import '../../features/tasks/tasks_page.dart';
-import '../../shared/l10n.dart';
-import '../../shared/widgets/state_views.dart';
+import '../../features/users/users_page.dart';
 import '../auth/user_role.dart';
 import 'nav_items.dart';
 
@@ -34,8 +36,15 @@ Widget sectionPage(NavSection section, UserRole role) => switch (section) {
       NavSection.badges => const BadgesPage(),
       NavSection.gamification => const ChildrenProgressPage(),
       NavSection.games => const GamesPage(),
-      _ => Builder(
-          builder: (context) => EmptyView(
-              icon: Icons.construction, message: context.l.comingSoon),
-        ),
+      NavSection.events => EventsPage(role: role),
+      NavSection.prayers => PrayersPage(role: role),
+      NavSection.users => const UsersPage(),
+      NavSection.families => const FamiliesPage(),
+      NavSection.progress => const ClassProgressPage(),
+      NavSection.reports => role == UserRole.parent
+          ? const ChildReportsPage()
+          : const InstructorReportPage(),
+      NavSection.analytics => const AnalyticsPage(),
+      // These have their own routes.
+      NavSection.dashboard || NavSection.profile => const SizedBox.shrink(),
     };

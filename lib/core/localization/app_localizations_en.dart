@@ -618,6 +618,111 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playAgain => 'Play again';
 
   @override
+  String get newEvent => 'New event';
+
+  @override
+  String get eventType => 'Type';
+
+  @override
+  String get evService => 'Service';
+
+  @override
+  String get evCamp => 'Camp';
+
+  @override
+  String get evCeremony => 'Ceremony';
+
+  @override
+  String get evTraining => 'Training';
+
+  @override
+  String get evOther => 'Other';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get startTime => 'Starts at (e.g. 10:00)';
+
+  @override
+  String get endTime => 'Ends at';
+
+  @override
+  String get location => 'Place';
+
+  @override
+  String get capacity => 'Capacity';
+
+  @override
+  String get publicEvent => 'Visible to children and parents';
+
+  @override
+  String get attend => 'I\'ll attend';
+
+  @override
+  String get cancelAttend => 'Cancel';
+
+  @override
+  String get full => 'Full';
+
+  @override
+  String get newPrayer => 'New prayer request';
+
+  @override
+  String get prayerText => 'What shall we pray for?';
+
+  @override
+  String get privatePrayer => 'Private (servants only)';
+
+  @override
+  String get answered => 'Prayed for';
+
+  @override
+  String get markAnswered => 'Mark as prayed for';
+
+  @override
+  String get reply => 'Reply';
+
+  @override
+  String get newUser => 'New user';
+
+  @override
+  String get role => 'Role';
+
+  @override
+  String get resetPassword => 'Reset password';
+
+  @override
+  String get activate => 'Activate';
+
+  @override
+  String get disable => 'Disable';
+
+  @override
+  String get disabled => 'Disabled';
+
+  @override
+  String get family => 'Family';
+
+  @override
+  String get averageXp => 'Average XP';
+
+  @override
+  String get progressTitle => 'Progress by class';
+
+  @override
+  String get instructorsReport => 'Instructors';
+
+  @override
+  String get tasksCompleted => 'Tasks completed';
+
+  @override
+  String get quizAverage => 'Quiz average %';
+
+  @override
+  String get achievements => 'Achievements';
+
+  @override
   String welcome(String name) {
     return 'Welcome, $name';
   }
