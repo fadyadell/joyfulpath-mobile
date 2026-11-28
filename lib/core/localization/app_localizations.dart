@@ -506,6 +506,366 @@ abstract class AppLocalizations {
   /// **'المزيد'**
   String get navMore;
 
+  /// No description provided for @emptyList.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حاجة هنا لسه'**
+  String get emptyList;
+
+  /// No description provided for @add.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة'**
+  String get add;
+
+  /// No description provided for @edit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get edit;
+
+  /// No description provided for @delete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get delete;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancel;
+
+  /// No description provided for @confirmAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمام'**
+  String get confirmAction;
+
+  /// No description provided for @done.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم'**
+  String get done;
+
+  /// No description provided for @confirmDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الحذف؟ مش هينفع ترجّعه.'**
+  String get confirmDelete;
+
+  /// No description provided for @temporaryPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة مرور مؤقتة'**
+  String get temporaryPassword;
+
+  /// No description provided for @shownOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبها دلوقتي. مش هتظهر تاني.'**
+  String get shownOnce;
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رقم'**
+  String get invalidNumber;
+
+  /// No description provided for @search.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث'**
+  String get search;
+
+  /// No description provided for @stPresent.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاضر'**
+  String get stPresent;
+
+  /// No description provided for @stAbsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'غايب'**
+  String get stAbsent;
+
+  /// No description provided for @stLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'متأخر'**
+  String get stLate;
+
+  /// No description provided for @stExcused.
+  ///
+  /// In ar, this message translates to:
+  /// **'معذور'**
+  String get stExcused;
+
+  /// No description provided for @stPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الانتظار'**
+  String get stPending;
+
+  /// No description provided for @stApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبول'**
+  String get stApproved;
+
+  /// No description provided for @stRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوض'**
+  String get stRejected;
+
+  /// No description provided for @stFulfilled.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتسلّم'**
+  String get stFulfilled;
+
+  /// No description provided for @stCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتمل'**
+  String get stCompleted;
+
+  /// No description provided for @stInProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري'**
+  String get stInProgress;
+
+  /// No description provided for @stPublished.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get stPublished;
+
+  /// No description provided for @stDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get stDraft;
+
+  /// No description provided for @points.
+  ///
+  /// In ar, this message translates to:
+  /// **'النقاط'**
+  String get points;
+
+  /// No description provided for @xp.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط الخبرة'**
+  String get xp;
+
+  /// No description provided for @level.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى'**
+  String get level;
+
+  /// No description provided for @streak.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام متتالية'**
+  String get streak;
+
+  /// No description provided for @lessonsDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'دروس مكتملة'**
+  String get lessonsDone;
+
+  /// No description provided for @quizzesPassed.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختبارات ناجحة'**
+  String get quizzesPassed;
+
+  /// No description provided for @tasksApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام مقبولة'**
+  String get tasksApproved;
+
+  /// No description provided for @attendanceRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة الحضور %'**
+  String get attendanceRate;
+
+  /// No description provided for @totalStudents.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخدومين'**
+  String get totalStudents;
+
+  /// No description provided for @totalInstructors.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدام'**
+  String get totalInstructors;
+
+  /// No description provided for @totalParents.
+  ///
+  /// In ar, this message translates to:
+  /// **'أولياء الأمور'**
+  String get totalParents;
+
+  /// No description provided for @totalClasses.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفصول'**
+  String get totalClasses;
+
+  /// No description provided for @totalLessons.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدروس'**
+  String get totalLessons;
+
+  /// No description provided for @activeUsers.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشطين الأسبوع ده'**
+  String get activeUsers;
+
+  /// No description provided for @pendingGrading.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام للمراجعة'**
+  String get pendingGrading;
+
+  /// No description provided for @pendingRedemptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات البركات'**
+  String get pendingRedemptions;
+
+  /// No description provided for @recentActivity.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر النشاط'**
+  String get recentActivity;
+
+  /// No description provided for @myChildren.
+  ///
+  /// In ar, this message translates to:
+  /// **'أولادي'**
+  String get myChildren;
+
+  /// No description provided for @readingPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة القراءة'**
+  String get readingPlan;
+
+  /// No description provided for @readToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريت النهارده'**
+  String get readToday;
+
+  /// No description provided for @alreadyRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت النهارده'**
+  String get alreadyRead;
+
+  /// No description provided for @announcements.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعلانات'**
+  String get announcements;
+
+  /// No description provided for @newAnnouncement.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان جديد'**
+  String get newAnnouncement;
+
+  /// No description provided for @title.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان'**
+  String get title;
+
+  /// No description provided for @details.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفاصيل'**
+  String get details;
+
+  /// No description provided for @className.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفصل'**
+  String get className;
+
+  /// No description provided for @allClasses.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allClasses;
+
+  /// No description provided for @notifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notifications;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليم الكل كمقروء'**
+  String get markAllRead;
+
+  /// No description provided for @completeProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل بياناتك'**
+  String get completeProfile;
+
+  /// No description provided for @completeProfileHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'املا البيانات دي مرة واحدة علشان تكمل'**
+  String get completeProfileHint;
+
+  /// No description provided for @dateOfBirth.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الميلاد'**
+  String get dateOfBirth;
+
+  /// No description provided for @father.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأب'**
+  String get father;
+
+  /// No description provided for @mother.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأم'**
+  String get mother;
+
+  /// No description provided for @classesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفصول'**
+  String get classesTitle;
+
+  /// No description provided for @parentsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوالدين'**
+  String get parentsTitle;
+
   /// No description provided for @welcome.
   ///
   /// In ar, this message translates to:

@@ -35,14 +35,18 @@ class AuthUser extends Equatable {
     );
   }
 
-  AuthUser copyWith({String? displayName, bool? forcePasswordChange}) =>
+  AuthUser copyWith({
+    String? displayName,
+    bool? forcePasswordChange,
+    bool? isProfileComplete,
+  }) =>
       AuthUser(
         id: id,
         username: username,
         role: role,
         displayName: displayName ?? this.displayName,
         forcePasswordChange: forcePasswordChange ?? this.forcePasswordChange,
-        isProfileComplete: isProfileComplete,
+        isProfileComplete: isProfileComplete ?? this.isProfileComplete,
       );
 
   Map<String, dynamic> toJson() => {

@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/auth/auth_controller.dart';
 import '../../core/localization/app_localizations.dart';
 import '../../core/routing/nav_items.dart';
+import '../../shared/widgets/api_view.dart';
+import '../notifications/notifications_page.dart';
 
 /// App bar and role-based bottom navigation around every signed-in screen.
 class AppShell extends ConsumerWidget {
@@ -32,6 +34,12 @@ class AppShell extends ConsumerWidget {
             ? l10n.appName
             : current.label(l10n)),
         actions: [
+          IconButton(
+            tooltip: l10n.notifications,
+            icon: const Icon(Icons.notifications_outlined),
+            onPressed: () => openPage<void>(
+                context, l10n.notifications, const NotificationsPage()),
+          ),
           IconButton(
             tooltip: l10n.signOut,
             icon: const Icon(Icons.logout),

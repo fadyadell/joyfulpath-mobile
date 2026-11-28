@@ -121,6 +121,7 @@ class AuthController extends Notifier<AuthState> {
     String userId, {
     String? displayName,
     bool? forcePasswordChange,
+    bool? isProfileComplete,
   }) async {
     for (final s in state.accounts) {
       if (s.user.id != userId) continue;
@@ -128,7 +129,8 @@ class AuthController extends Notifier<AuthState> {
         accessToken: s.accessToken,
         user: s.user.copyWith(
             displayName: displayName,
-            forcePasswordChange: forcePasswordChange),
+            forcePasswordChange: forcePasswordChange,
+            isProfileComplete: isProfileComplete),
       );
       final active = state.session?.user.id == userId;
       await _store.save(updated, makeActive: active);

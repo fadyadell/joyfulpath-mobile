@@ -216,6 +216,186 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navMore => 'More';
 
   @override
+  String get emptyList => 'Nothing here yet';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get confirmAction => 'OK';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get confirmDelete => 'Delete this? This cannot be undone.';
+
+  @override
+  String get temporaryPassword => 'Temporary password';
+
+  @override
+  String get shownOnce => 'Write it down now. It is not shown again.';
+
+  @override
+  String get invalidNumber => 'Enter a number';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get stPresent => 'Present';
+
+  @override
+  String get stAbsent => 'Absent';
+
+  @override
+  String get stLate => 'Late';
+
+  @override
+  String get stExcused => 'Excused';
+
+  @override
+  String get stPending => 'Pending';
+
+  @override
+  String get stApproved => 'Approved';
+
+  @override
+  String get stRejected => 'Rejected';
+
+  @override
+  String get stFulfilled => 'Delivered';
+
+  @override
+  String get stCompleted => 'Completed';
+
+  @override
+  String get stInProgress => 'In progress';
+
+  @override
+  String get stPublished => 'Published';
+
+  @override
+  String get stDraft => 'Draft';
+
+  @override
+  String get points => 'Points';
+
+  @override
+  String get xp => 'XP';
+
+  @override
+  String get level => 'Level';
+
+  @override
+  String get streak => 'Streak (days)';
+
+  @override
+  String get lessonsDone => 'Lessons completed';
+
+  @override
+  String get quizzesPassed => 'Quizzes passed';
+
+  @override
+  String get tasksApproved => 'Tasks approved';
+
+  @override
+  String get attendanceRate => 'Attendance %';
+
+  @override
+  String get totalStudents => 'Children';
+
+  @override
+  String get totalInstructors => 'Instructors';
+
+  @override
+  String get totalParents => 'Parents';
+
+  @override
+  String get totalClasses => 'Classes';
+
+  @override
+  String get totalLessons => 'Lessons';
+
+  @override
+  String get activeUsers => 'Active this week';
+
+  @override
+  String get pendingGrading => 'Tasks to review';
+
+  @override
+  String get pendingRedemptions => 'Reward requests';
+
+  @override
+  String get recentActivity => 'Recent activity';
+
+  @override
+  String get myChildren => 'My children';
+
+  @override
+  String get readingPlan => 'Reading plan';
+
+  @override
+  String get readToday => 'I read today';
+
+  @override
+  String get alreadyRead => 'Done for today';
+
+  @override
+  String get announcements => 'Announcements';
+
+  @override
+  String get newAnnouncement => 'New announcement';
+
+  @override
+  String get title => 'Title';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get className => 'Class';
+
+  @override
+  String get allClasses => 'Everyone';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all as read';
+
+  @override
+  String get completeProfile => 'Complete your profile';
+
+  @override
+  String get completeProfileHint => 'Fill this in once to continue';
+
+  @override
+  String get dateOfBirth => 'Date of birth';
+
+  @override
+  String get father => 'Father';
+
+  @override
+  String get mother => 'Mother';
+
+  @override
+  String get classesTitle => 'Classes';
+
+  @override
+  String get parentsTitle => 'Parents';
+
+  @override
   String welcome(String name) {
     return 'Welcome, $name';
   }

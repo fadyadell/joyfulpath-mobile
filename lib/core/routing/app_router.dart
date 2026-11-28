@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/authentication/presentation/login_page.dart';
 import '../../features/dashboard/role_home_page.dart';
 import '../../features/profile/presentation/change_password_page.dart';
+import '../../features/profile/presentation/complete_profile_page.dart';
 import '../../features/profile/presentation/profile_page.dart';
 import '../../features/shell/app_shell.dart';
 import '../../shared/widgets/state_views.dart';
@@ -19,6 +20,7 @@ abstract class Routes {
   static const home = '/home';
   static const profile = '/profile';
   static const changePassword = '/change-password';
+  static const completeProfile = '/complete-profile';
 }
 
 /// Route guard: restoring -> splash, signed out -> login, signed in -> home
@@ -29,6 +31,7 @@ String? authRedirect(
   AuthStatus status,
   String location, {
   bool mustChangePassword = false,
+  bool mustCompleteProfile = false,
   UserRole? role,
 }) {
   switch (status) {
@@ -40,7 +43,15 @@ String? authRedirect(
       if (mustChangePassword) {
         return location == Routes.changePassword ? null : Routes.changePassword;
       }
-      if (location == Routes.login || location == Routes.splash) {
+      // As on the web: new students fill in their details once.
+      if (mustCompleteProfile) {
+        return location == Routes.completeProfile
+            ? null
+            : Routes.completeProfile;
+      }
+      if (location == Routes.login ||
+          location == Routes.splash ||
+          location == Routes.completeProfile) {
         return Routes.home;
       }
       if (role != null &&
@@ -67,6 +78,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         state.matchedLocation,
         mustChangePassword: auth.session?.user.forcePasswordChange ?? false,
         role: auth.session?.user.role,
+        mustCompleteProfile: auth.session?.user.role == UserRole.student &&
+            !auth.session!.user.isProfileComplete,
       );
     },
     routes: [
@@ -78,6 +91,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.changePassword,
         builder: (_, _) => const ChangePasswordPage(),
+      ),
+      GoRoute(
+        path: Routes.completeProfile,
+        builder: (_, _) => const CompleteProfilePage(),
       ),
       ShellRoute(
         builder: (_, state, child) =>

@@ -216,6 +216,186 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navMore => 'المزيد';
 
   @override
+  String get emptyList => 'مفيش حاجة هنا لسه';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get confirmAction => 'تمام';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get confirmDelete => 'تأكيد الحذف؟ مش هينفع ترجّعه.';
+
+  @override
+  String get temporaryPassword => 'كلمة مرور مؤقتة';
+
+  @override
+  String get shownOnce => 'اكتبها دلوقتي. مش هتظهر تاني.';
+
+  @override
+  String get invalidNumber => 'اكتب رقم';
+
+  @override
+  String get search => 'بحث';
+
+  @override
+  String get stPresent => 'حاضر';
+
+  @override
+  String get stAbsent => 'غايب';
+
+  @override
+  String get stLate => 'متأخر';
+
+  @override
+  String get stExcused => 'معذور';
+
+  @override
+  String get stPending => 'في الانتظار';
+
+  @override
+  String get stApproved => 'مقبول';
+
+  @override
+  String get stRejected => 'مرفوض';
+
+  @override
+  String get stFulfilled => 'اتسلّم';
+
+  @override
+  String get stCompleted => 'مكتمل';
+
+  @override
+  String get stInProgress => 'جاري';
+
+  @override
+  String get stPublished => 'منشور';
+
+  @override
+  String get stDraft => 'مسودة';
+
+  @override
+  String get points => 'النقاط';
+
+  @override
+  String get xp => 'نقاط الخبرة';
+
+  @override
+  String get level => 'المستوى';
+
+  @override
+  String get streak => 'أيام متتالية';
+
+  @override
+  String get lessonsDone => 'دروس مكتملة';
+
+  @override
+  String get quizzesPassed => 'اختبارات ناجحة';
+
+  @override
+  String get tasksApproved => 'مهام مقبولة';
+
+  @override
+  String get attendanceRate => 'نسبة الحضور %';
+
+  @override
+  String get totalStudents => 'المخدومين';
+
+  @override
+  String get totalInstructors => 'الخدام';
+
+  @override
+  String get totalParents => 'أولياء الأمور';
+
+  @override
+  String get totalClasses => 'الفصول';
+
+  @override
+  String get totalLessons => 'الدروس';
+
+  @override
+  String get activeUsers => 'نشطين الأسبوع ده';
+
+  @override
+  String get pendingGrading => 'مهام للمراجعة';
+
+  @override
+  String get pendingRedemptions => 'طلبات البركات';
+
+  @override
+  String get recentActivity => 'آخر النشاط';
+
+  @override
+  String get myChildren => 'أولادي';
+
+  @override
+  String get readingPlan => 'خطة القراءة';
+
+  @override
+  String get readToday => 'قريت النهارده';
+
+  @override
+  String get alreadyRead => 'خلصت النهارده';
+
+  @override
+  String get announcements => 'الإعلانات';
+
+  @override
+  String get newAnnouncement => 'إعلان جديد';
+
+  @override
+  String get title => 'العنوان';
+
+  @override
+  String get details => 'التفاصيل';
+
+  @override
+  String get className => 'الفصل';
+
+  @override
+  String get allClasses => 'الكل';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get markAllRead => 'تعليم الكل كمقروء';
+
+  @override
+  String get completeProfile => 'كمّل بياناتك';
+
+  @override
+  String get completeProfileHint => 'املا البيانات دي مرة واحدة علشان تكمل';
+
+  @override
+  String get dateOfBirth => 'تاريخ الميلاد';
+
+  @override
+  String get father => 'الأب';
+
+  @override
+  String get mother => 'الأم';
+
+  @override
+  String get classesTitle => 'الفصول';
+
+  @override
+  String get parentsTitle => 'الوالدين';
+
+  @override
   String welcome(String name) {
     return 'أهلاً يا $name';
   }

@@ -98,7 +98,7 @@ void main() {
 
   testWidgets('a failed profile load can be retried', (tester) async {
     var calls = 0;
-    final adapter = FakeAdapter((_) => ++calls == 1
+    final adapter = FakeAdapter((o) => o.path == '/users/me' && ++calls == 1
         ? jsonBody('{}', 500)
         : jsonBody(jsonEncode(profile), 200));
     await tester.pumpWidget(
