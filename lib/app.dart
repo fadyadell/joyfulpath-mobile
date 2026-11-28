@@ -8,15 +8,16 @@ import 'core/theme/app_theme.dart';
 class JoyfulPathApp extends ConsumerWidget {
   const JoyfulPathApp({super.key});
 
+  // Egyptian Arabic by default (RTL); English as the secondary language.
+  static const _locale = Locale('ar');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       onGenerateTitle: (c) => AppLocalizations.of(c).appName,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      theme: AppTheme.light(_locale),
       routerConfig: ref.watch(routerProvider),
-      // Egyptian Arabic by default (RTL); English as the secondary language.
-      locale: const Locale('ar'),
+      locale: _locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: [
         AppLocalizations.delegate,
