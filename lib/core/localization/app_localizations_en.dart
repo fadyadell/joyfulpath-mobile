@@ -396,6 +396,174 @@ class AppLocalizationsEn extends AppLocalizations {
   String get parentsTitle => 'Parents';
 
   @override
+  String get newStudent => 'New child';
+
+  @override
+  String get studentName => 'Child\'s full name';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
+
+  @override
+  String get motherName => 'Mother\'s name';
+
+  @override
+  String get motherPhone => 'Mother\'s phone';
+
+  @override
+  String get fatherName => 'Father\'s name';
+
+  @override
+  String get fatherPhone => 'Father\'s phone';
+
+  @override
+  String get newClass => 'New class';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get gradeLevel => 'Grade';
+
+  @override
+  String get maxStudents => 'Maximum children';
+
+  @override
+  String get membersCount => 'Children';
+
+  @override
+  String get addStudent => 'Add a child';
+
+  @override
+  String get addInstructor => 'Add an instructor';
+
+  @override
+  String get instructors => 'Instructors';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get markAttendance => 'Mark attendance';
+
+  @override
+  String get attendanceCode => 'Attendance code';
+
+  @override
+  String get generateCode => 'Show today\'s code';
+
+  @override
+  String get enterCode => 'Enter the code from your instructor';
+
+  @override
+  String get sendCode => 'Record my attendance';
+
+  @override
+  String get codeValid => 'Valid for 15 minutes';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get chooseClass => 'Choose a class';
+
+  @override
+  String get newLesson => 'New lesson';
+
+  @override
+  String get content => 'Lesson text';
+
+  @override
+  String get bibleReferences => 'Bible references';
+
+  @override
+  String get attachments => 'Attachments';
+
+  @override
+  String get startLesson => 'Start lesson';
+
+  @override
+  String get completeLesson => 'I finished it';
+
+  @override
+  String get xpReward => 'XP reward';
+
+  @override
+  String get pointsReward => 'Points reward';
+
+  @override
+  String get newTask => 'New task';
+
+  @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get submitTask => 'Send answer';
+
+  @override
+  String get yourAnswer => 'Your answer';
+
+  @override
+  String get submissions => 'Submissions';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get feedback => 'Feedback';
+
+  @override
+  String get newQuiz => 'New quiz';
+
+  @override
+  String get addQuestion => 'Add question';
+
+  @override
+  String get question => 'Question';
+
+  @override
+  String get correctAnswer => 'Correct answer';
+
+  @override
+  String get wrongAnswer => 'Wrong answer';
+
+  @override
+  String get startQuiz => 'Start quiz';
+
+  @override
+  String get submitQuiz => 'Finish';
+
+  @override
+  String get passed => 'Passed';
+
+  @override
+  String get failed => 'Not passed';
+
+  @override
+  String get yourScore => 'Your score';
+
+  @override
+  String get passingScore => 'Passing score %';
+
+  @override
+  String get maxAttempts => 'Attempts allowed';
+
+  @override
+  String get questionsCount => 'Questions';
+
+  @override
+  String get publish => 'Published';
+
+  @override
   String welcome(String name) {
     return 'Welcome, $name';
   }

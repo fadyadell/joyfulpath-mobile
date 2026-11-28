@@ -61,7 +61,7 @@ void main() {
         isNull);
   });
 
-  testWidgets('bottom bar opens a section placeholder', (tester) async {
+  testWidgets('bottom bar opens a section', (tester) async {
     await tester.pumpWidget(appWith(
         await storeWith(sessionFor(UserRole.student)),
         FakeAdapter((_) => jsonBody('{}', 200))));
@@ -70,7 +70,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.menu_book));
     await tester.pumpAndSettle();
 
-    expect(find.text('الجزء ده هيتضاف قريب'), findsOneWidget);
+    expect(find.text('مفيش حاجة هنا لسه'), findsOneWidget);
   });
 
   testWidgets('saving the profile sends only changed fields', (tester) async {

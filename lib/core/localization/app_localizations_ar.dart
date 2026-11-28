@@ -396,6 +396,174 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parentsTitle => 'الوالدين';
 
   @override
+  String get newStudent => 'مخدوم جديد';
+
+  @override
+  String get studentName => 'اسم المخدوم بالكامل';
+
+  @override
+  String get gender => 'النوع';
+
+  @override
+  String get male => 'ولد';
+
+  @override
+  String get female => 'بنت';
+
+  @override
+  String get motherName => 'اسم الأم';
+
+  @override
+  String get motherPhone => 'تليفون الأم';
+
+  @override
+  String get fatherName => 'اسم الأب';
+
+  @override
+  String get fatherPhone => 'تليفون الأب';
+
+  @override
+  String get newClass => 'فصل جديد';
+
+  @override
+  String get description => 'الوصف';
+
+  @override
+  String get gradeLevel => 'المرحلة';
+
+  @override
+  String get maxStudents => 'أقصى عدد';
+
+  @override
+  String get membersCount => 'المخدومين';
+
+  @override
+  String get addStudent => 'إضافة مخدوم';
+
+  @override
+  String get addInstructor => 'إضافة خادم';
+
+  @override
+  String get instructors => 'الخدام';
+
+  @override
+  String get remove => 'إزالة';
+
+  @override
+  String get markAttendance => 'تسجيل الحضور';
+
+  @override
+  String get attendanceCode => 'كود الحضور';
+
+  @override
+  String get generateCode => 'اعرض كود النهارده';
+
+  @override
+  String get enterCode => 'اكتب الكود من الخادم';
+
+  @override
+  String get sendCode => 'سجّل حضوري';
+
+  @override
+  String get codeValid => 'صالح لمدة 15 دقيقة';
+
+  @override
+  String get history => 'السجل';
+
+  @override
+  String get chooseClass => 'اختار فصل';
+
+  @override
+  String get newLesson => 'درس جديد';
+
+  @override
+  String get content => 'نص الدرس';
+
+  @override
+  String get bibleReferences => 'الشواهد';
+
+  @override
+  String get attachments => 'المرفقات';
+
+  @override
+  String get startLesson => 'ابدأ الدرس';
+
+  @override
+  String get completeLesson => 'خلصت الدرس';
+
+  @override
+  String get xpReward => 'نقاط الخبرة';
+
+  @override
+  String get pointsReward => 'النقاط';
+
+  @override
+  String get newTask => 'مهمة جديدة';
+
+  @override
+  String get dueDate => 'آخر ميعاد';
+
+  @override
+  String get submitTask => 'ابعت إجابتك';
+
+  @override
+  String get yourAnswer => 'إجابتك';
+
+  @override
+  String get submissions => 'الإجابات';
+
+  @override
+  String get approve => 'قبول';
+
+  @override
+  String get reject => 'رفض';
+
+  @override
+  String get feedback => 'ملاحظات';
+
+  @override
+  String get newQuiz => 'اختبار جديد';
+
+  @override
+  String get addQuestion => 'إضافة سؤال';
+
+  @override
+  String get question => 'السؤال';
+
+  @override
+  String get correctAnswer => 'الإجابة الصحيحة';
+
+  @override
+  String get wrongAnswer => 'إجابة غلط';
+
+  @override
+  String get startQuiz => 'ابدأ الاختبار';
+
+  @override
+  String get submitQuiz => 'إنهاء';
+
+  @override
+  String get passed => 'ناجح';
+
+  @override
+  String get failed => 'لم تنجح';
+
+  @override
+  String get yourScore => 'درجتك';
+
+  @override
+  String get passingScore => 'درجة النجاح %';
+
+  @override
+  String get maxAttempts => 'عدد المحاولات';
+
+  @override
+  String get questionsCount => 'الأسئلة';
+
+  @override
+  String get publish => 'منشور';
+
+  @override
   String welcome(String name) {
     return 'أهلاً يا $name';
   }

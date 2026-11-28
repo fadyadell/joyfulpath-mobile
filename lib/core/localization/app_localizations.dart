@@ -866,6 +866,342 @@ abstract class AppLocalizations {
   /// **'الوالدين'**
   String get parentsTitle;
 
+  /// No description provided for @newStudent.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخدوم جديد'**
+  String get newStudent;
+
+  /// No description provided for @studentName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المخدوم بالكامل'**
+  String get studentName;
+
+  /// No description provided for @gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get gender;
+
+  /// No description provided for @male.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولد'**
+  String get male;
+
+  /// No description provided for @female.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنت'**
+  String get female;
+
+  /// No description provided for @motherName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الأم'**
+  String get motherName;
+
+  /// No description provided for @motherPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تليفون الأم'**
+  String get motherPhone;
+
+  /// No description provided for @fatherName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الأب'**
+  String get fatherName;
+
+  /// No description provided for @fatherPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تليفون الأب'**
+  String get fatherPhone;
+
+  /// No description provided for @newClass.
+  ///
+  /// In ar, this message translates to:
+  /// **'فصل جديد'**
+  String get newClass;
+
+  /// No description provided for @description.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصف'**
+  String get description;
+
+  /// No description provided for @gradeLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرحلة'**
+  String get gradeLevel;
+
+  /// No description provided for @maxStudents.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقصى عدد'**
+  String get maxStudents;
+
+  /// No description provided for @membersCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخدومين'**
+  String get membersCount;
+
+  /// No description provided for @addStudent.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مخدوم'**
+  String get addStudent;
+
+  /// No description provided for @addInstructor.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة خادم'**
+  String get addInstructor;
+
+  /// No description provided for @instructors.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدام'**
+  String get instructors;
+
+  /// No description provided for @remove.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة'**
+  String get remove;
+
+  /// No description provided for @markAttendance.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الحضور'**
+  String get markAttendance;
+
+  /// No description provided for @attendanceCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الحضور'**
+  String get attendanceCode;
+
+  /// No description provided for @generateCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرض كود النهارده'**
+  String get generateCode;
+
+  /// No description provided for @enterCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الكود من الخادم'**
+  String get enterCode;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل حضوري'**
+  String get sendCode;
+
+  /// No description provided for @codeValid.
+  ///
+  /// In ar, this message translates to:
+  /// **'صالح لمدة 15 دقيقة'**
+  String get codeValid;
+
+  /// No description provided for @history.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل'**
+  String get history;
+
+  /// No description provided for @chooseClass.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار فصل'**
+  String get chooseClass;
+
+  /// No description provided for @newLesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'درس جديد'**
+  String get newLesson;
+
+  /// No description provided for @content.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص الدرس'**
+  String get content;
+
+  /// No description provided for @bibleReferences.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشواهد'**
+  String get bibleReferences;
+
+  /// No description provided for @attachments.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرفقات'**
+  String get attachments;
+
+  /// No description provided for @startLesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الدرس'**
+  String get startLesson;
+
+  /// No description provided for @completeLesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت الدرس'**
+  String get completeLesson;
+
+  /// No description provided for @xpReward.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط الخبرة'**
+  String get xpReward;
+
+  /// No description provided for @pointsReward.
+  ///
+  /// In ar, this message translates to:
+  /// **'النقاط'**
+  String get pointsReward;
+
+  /// No description provided for @newTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة جديدة'**
+  String get newTask;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر ميعاد'**
+  String get dueDate;
+
+  /// No description provided for @submitTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت إجابتك'**
+  String get submitTask;
+
+  /// No description provided for @yourAnswer.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابتك'**
+  String get yourAnswer;
+
+  /// No description provided for @submissions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجابات'**
+  String get submissions;
+
+  /// No description provided for @approve.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول'**
+  String get approve;
+
+  /// No description provided for @reject.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض'**
+  String get reject;
+
+  /// No description provided for @feedback.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات'**
+  String get feedback;
+
+  /// No description provided for @newQuiz.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختبار جديد'**
+  String get newQuiz;
+
+  /// No description provided for @addQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة سؤال'**
+  String get addQuestion;
+
+  /// No description provided for @question.
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال'**
+  String get question;
+
+  /// No description provided for @correctAnswer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجابة الصحيحة'**
+  String get correctAnswer;
+
+  /// No description provided for @wrongAnswer.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة غلط'**
+  String get wrongAnswer;
+
+  /// No description provided for @startQuiz.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الاختبار'**
+  String get startQuiz;
+
+  /// No description provided for @submitQuiz.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء'**
+  String get submitQuiz;
+
+  /// No description provided for @passed.
+  ///
+  /// In ar, this message translates to:
+  /// **'ناجح'**
+  String get passed;
+
+  /// No description provided for @failed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تنجح'**
+  String get failed;
+
+  /// No description provided for @yourScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'درجتك'**
+  String get yourScore;
+
+  /// No description provided for @passingScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'درجة النجاح %'**
+  String get passingScore;
+
+  /// No description provided for @maxAttempts.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد المحاولات'**
+  String get maxAttempts;
+
+  /// No description provided for @questionsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسئلة'**
+  String get questionsCount;
+
+  /// No description provided for @publish.
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get publish;
+
   /// No description provided for @welcome.
   ///
   /// In ar, this message translates to:

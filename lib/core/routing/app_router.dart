@@ -11,8 +11,8 @@ import '../../features/shell/app_shell.dart';
 import '../../shared/widgets/state_views.dart';
 import '../auth/auth_controller.dart';
 import '../auth/user_role.dart';
-import '../localization/app_localizations.dart';
 import 'nav_items.dart';
+import 'section_pages.dart';
 
 abstract class Routes {
   static const splash = '/';
@@ -103,13 +103,20 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: Routes.home, builder: (_, _) => const RoleHomePage()),
           GoRoute(
               path: Routes.profile, builder: (_, _) => const ProfilePage()),
-          // Placeholder until each section's phase builds it.
           GoRoute(
             path: '/section/:name',
-            builder: (context, _) => EmptyView(
-              icon: Icons.construction,
-              message: AppLocalizations.of(context).comingSoon,
-            ),
+            // Rebuilt per section and account, so no state leaks across.
+            pageBuilder: (_, state) {
+              final role = ref.read(authControllerProvider).session?.user.role;
+              final section =
+                  NavSection.values.asNameMap()[state.pathParameters['name']];
+              return NoTransitionPage(
+                key: state.pageKey,
+                child: role == null || section == null
+                    ? const LoadingView()
+                    : sectionPage(section, role),
+              );
+            },
           ),
         ],
       ),
