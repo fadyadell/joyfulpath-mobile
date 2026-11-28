@@ -63,3 +63,4 @@ the service. Roles: `admin`, `priest`, `instructor`, `parent`, `student`.
 6. **Password reset** emails link to the web app, not a mobile deep link.
 7. The Expo app at `joyfulpath/apps/mobile` already exists in the web repo and
    is untouched; this Flutter app is a separate repository.
+
