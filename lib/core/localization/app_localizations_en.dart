@@ -564,6 +564,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publish => 'Published';
 
   @override
+  String get redeem => 'Redeem';
+
+  @override
+  String get redeemQuestion => 'Spend your points on this?';
+
+  @override
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String get inStock => 'In stock';
+
+  @override
+  String get myRequests => 'My requests';
+
+  @override
+  String get rewardRequests => 'Requests to review';
+
+  @override
+  String get deliver => 'Delivered';
+
+  @override
+  String get newReward => 'New reward';
+
+  @override
+  String get titleArabic => 'Arabic title';
+
+  @override
+  String get cost => 'Cost in points';
+
+  @override
+  String get stock => 'Quantity';
+
+  @override
+  String get deactivate => 'Remove from store';
+
+  @override
+  String get earned => 'Earned';
+
+  @override
+  String get locked => 'Not yet';
+
+  @override
+  String get memoryMatch => 'Memory match';
+
+  @override
+  String get moves => 'Moves';
+
+  @override
+  String get wellDone => 'Well done!';
+
+  @override
+  String get playAgain => 'Play again';
+
+  @override
   String welcome(String name) {
     return 'Welcome, $name';
   }

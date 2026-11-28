@@ -1202,6 +1202,114 @@ abstract class AppLocalizations {
   /// **'منشور'**
   String get publish;
 
+  /// No description provided for @redeem.
+  ///
+  /// In ar, this message translates to:
+  /// **'استبدال'**
+  String get redeem;
+
+  /// No description provided for @redeemQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصرف نقاطك على البركة دي؟'**
+  String get redeemQuestion;
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت'**
+  String get outOfStock;
+
+  /// No description provided for @inStock.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتاح'**
+  String get inStock;
+
+  /// No description provided for @myRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get myRequests;
+
+  /// No description provided for @rewardRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات للمراجعة'**
+  String get rewardRequests;
+
+  /// No description provided for @deliver.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التسليم'**
+  String get deliver;
+
+  /// No description provided for @newReward.
+  ///
+  /// In ar, this message translates to:
+  /// **'بركة جديدة'**
+  String get newReward;
+
+  /// No description provided for @titleArabic.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان بالعربي'**
+  String get titleArabic;
+
+  /// No description provided for @cost.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر بالنقاط'**
+  String get cost;
+
+  /// No description provided for @stock.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية'**
+  String get stock;
+
+  /// No description provided for @deactivate.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء من المتجر'**
+  String get deactivate;
+
+  /// No description provided for @earned.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتكسبت'**
+  String get earned;
+
+  /// No description provided for @locked.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه'**
+  String get locked;
+
+  /// No description provided for @memoryMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'لعبة الذاكرة'**
+  String get memoryMatch;
+
+  /// No description provided for @moves.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحاولات'**
+  String get moves;
+
+  /// No description provided for @wellDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'برافو عليك!'**
+  String get wellDone;
+
+  /// No description provided for @playAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'العب تاني'**
+  String get playAgain;
+
   /// No description provided for @welcome.
   ///
   /// In ar, this message translates to:

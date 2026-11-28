@@ -564,6 +564,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String get publish => 'منشور';
 
   @override
+  String get redeem => 'استبدال';
+
+  @override
+  String get redeemQuestion => 'تصرف نقاطك على البركة دي؟';
+
+  @override
+  String get outOfStock => 'خلصت';
+
+  @override
+  String get inStock => 'المتاح';
+
+  @override
+  String get myRequests => 'طلباتي';
+
+  @override
+  String get rewardRequests => 'طلبات للمراجعة';
+
+  @override
+  String get deliver => 'تم التسليم';
+
+  @override
+  String get newReward => 'بركة جديدة';
+
+  @override
+  String get titleArabic => 'العنوان بالعربي';
+
+  @override
+  String get cost => 'السعر بالنقاط';
+
+  @override
+  String get stock => 'الكمية';
+
+  @override
+  String get deactivate => 'إخفاء من المتجر';
+
+  @override
+  String get earned => 'اتكسبت';
+
+  @override
+  String get locked => 'لسه';
+
+  @override
+  String get memoryMatch => 'لعبة الذاكرة';
+
+  @override
+  String get moves => 'المحاولات';
+
+  @override
+  String get wellDone => 'برافو عليك!';
+
+  @override
+  String get playAgain => 'العب تاني';
+
+  @override
   String welcome(String name) {
     return 'أهلاً يا $name';
   }
