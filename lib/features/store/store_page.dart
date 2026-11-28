@@ -9,6 +9,8 @@ import '../../shared/widgets/api_view.dart';
 import '../../shared/widgets/form_page.dart';
 
 /// The Blessing Store.
+///
+/// The backend enforces the limit of 2 requests per month; its refusal is shown.
 class StorePage extends ConsumerWidget {
   const StorePage({super.key, required this.role});
 

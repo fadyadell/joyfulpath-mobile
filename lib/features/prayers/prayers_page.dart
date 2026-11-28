@@ -8,7 +8,7 @@ import '../../shared/widgets/actions.dart';
 import '../../shared/widgets/api_view.dart';
 import '../../shared/widgets/form_page.dart';
 
-/// Prayer requests.
+/// Prayer requests and their replies. The backend decides who sees which.
 class PrayersPage extends ConsumerWidget {
   const PrayersPage({super.key, required this.role});
 
@@ -46,6 +46,8 @@ class PrayersPage extends ConsumerWidget {
               if (p['student'] != null) personName(p['student']),
               if (answered) l.answered,
               fmtDate(p['createdAt']),
+              for (final r in asList(p['responses']))
+                '\n${personName(r['responder'])}: ${r['message']}',
             ]),
             trailing: !staff
                 ? null
