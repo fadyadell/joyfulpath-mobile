@@ -242,4 +242,85 @@ void main() {
       expect(find.textContaining(password), findsOneWidget);
     });
   });
+
+  group('tasks', () {
+    final task = {
+      'id': 't1',
+      'classId': 'c1',
+      'title': 'احفظ تكوين 1:1',
+      'description': 'وصف',
+      'status': 'active',
+      'xpReward': 30,
+      'pointsReward': 5,
+      'dueDate': '2027-01-10T00:00:00.000Z',
+      'submissions': <Object>[],
+    };
+
+    testWidgets('an edited due date is sent as a full ISO date',
+        (tester) async {
+      final api = fakeApi({'GET /tasks': [task]});
+      await openSection(tester, UserRole.instructor, NavSection.tasks, api);
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('تعديل'));
+      await tester.pumpAndSettle();
+      await save(tester);
+
+      final body = sent(api, 'PATCH', '/tasks/t1').data as Map;
+      expect(body['dueDate'], '2027-01-10T00:00:00.000Z');
+    });
+
+    testWidgets('accepting sends feedback, XP and points', (tester) async {
+      final api = fakeApi({
+        'GET /tasks': [task],
+        'GET /tasks/t1': task,
+        'GET /tasks/submissions': [
+          {
+            'id': 'sub1',
+            'taskId': 't1',
+            'studentName': 'مينا',
+            'taskTitleEn': 'احفظ',
+            'submissionText': 'في البدء',
+            'status': 'pending',
+            'points': 5,
+          },
+        ],
+      });
+      await openSection(tester, UserRole.instructor, NavSection.tasks, api);
+      await tester.tap(find.text('الإجابات'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('قبول'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('field-feedback')), 'برافو');
+      await save(tester);
+
+      expect(sent(api, 'PATCH', '/tasks/submissions/sub1/review').data, {
+        'xpAwarded': 30,
+        'pointsAwarded': 5,
+        'feedback': 'برافو',
+        'status': 'accepted',
+      });
+    });
+
+    testWidgets('a child sees active tasks and cannot redo accepted ones',
+        (tester) async {
+      final api = fakeApi({
+        'GET /tasks': [
+          {
+            ...task,
+            'submissions': [
+              {'id': 'x', 'status': 'accepted', 'feedback': 'برافو'},
+            ],
+          },
+          {...task, 'id': 't2', 'title': 'مسودة', 'status': 'draft'},
+        ],
+      });
+      await openSection(tester, UserRole.student, NavSection.tasks, api);
+      expect(find.text('احفظ تكوين 1:1'), findsOneWidget);
+      expect(find.text('مسودة'), findsNothing);
+      await tester.tap(find.text('احفظ تكوين 1:1'));
+      await tester.pumpAndSettle();
+      expect(find.text('ابعت إجابتك'), findsNothing);
+    });
+  });
 }

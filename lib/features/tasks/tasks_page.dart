@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/auth/auth_controller.dart';
 import '../../core/auth/user_role.dart';
 import '../../shared/data/api_data.dart';
 import '../../shared/data/options.dart';
@@ -8,7 +9,7 @@ import '../../shared/l10n.dart';
 import '../../shared/widgets/actions.dart';
 import '../../shared/widgets/api_view.dart';
 import '../../shared/widgets/form_page.dart';
-import '../lessons/lessons_page.dart' show isStaff;
+import '../lessons/lessons_page.dart' show canAuthor, isStaff, isVisibleTo;
 
 List<FieldSpec> _taskFields(BuildContext context,
     {Json task = const {}, Map<String, String>? classes}) {
@@ -33,6 +34,22 @@ List<FieldSpec> _taskFields(BuildContext context,
   ];
 }
 
+/// The form gives `YYYY-MM-DD`; the backend stores a DateTime and answers a
+/// bare date with 500, so send midnight UTC in full ISO form.
+Json _withIsoDue(Json values) {
+  final due = DateTime.tryParse('${values['dueDate'] ?? ''}');
+  return {
+    ...values,
+    if (due != null)
+      'dueDate':
+          DateTime.utc(due.year, due.month, due.day).toIso8601String(),
+  };
+}
+
+/// A child's own submission was accepted (`approved` in older data).
+bool _accepted(Json? submission) =>
+    submission?['status'] == 'accepted' || submission?['status'] == 'approved';
+
 class TasksPage extends ConsumerWidget {
   const TasksPage({super.key, required this.role});
 
@@ -46,7 +63,7 @@ class TasksPage extends ConsumerWidget {
       title: context.l.newTask,
       fields: _taskFields(context, classes: classes),
       submit: (api, values) => api.post<Object?>('/tasks',
-          body: {...values, 'taskType': 'general'}),
+          body: {..._withIsoDue(values), 'taskType': 'general'}),
     );
   }
 
@@ -56,7 +73,7 @@ class TasksPage extends ConsumerWidget {
     final mine = role == UserRole.student && submissions.isNotEmpty
         ? submissions.first
         : null;
-    final canSubmit = role == UserRole.student && mine?['status'] != 'approved';
+    final canSubmit = role == UserRole.student && !_accepted(mine);
 
     return RowCard(
       icon: Icons.task_alt,
@@ -91,8 +108,9 @@ class TasksPage extends ConsumerWidget {
                     context,
                     title: l.edit,
                     fields: _taskFields(context, task: task),
-                    submit: (api, values) => api
-                        .patch<Object?>('/tasks/${task['id']}', body: values),
+                    submit: (api, values) => api.patch<Object?>(
+                        '/tasks/${task['id']}',
+                        body: _withIsoDue(values)),
                   );
                 } else if (await confirm(context, l.confirmDelete) &&
                     context.mounted) {
@@ -110,12 +128,12 @@ class TasksPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => SectionScaffold(
-        onAdd: isStaff(role) ? () => _create(context, ref) : null,
+        onAdd: canAuthor(role) ? () => _create(context, ref) : null,
         child: ApiList(
           path: '/tasks',
-          where: (t) => isStaff(role) || t['status'] == 'published',
+          where: (t) => isVisibleTo(role, t),
           header: [
-            if (isStaff(role))
+            if (canAuthor(role))
               OutlinedButton(
                 onPressed: () => openPage(
                     context, context.l.submissions, const _Submissions()),
@@ -127,21 +145,52 @@ class TasksPage extends ConsumerWidget {
       );
 }
 
-/// `GET /tasks/submissions`, newest first, with approve and reject.
+/// `GET /tasks/submissions`, newest first, with accept and reject.
 class _Submissions extends ConsumerWidget {
   const _Submissions();
 
-  Future<void> _review(BuildContext context, Json s, String status) => openForm(
-        context,
-        title: status == 'approved' ? context.l.approve : context.l.reject,
-        fields: [
-          FieldSpec('feedback', context.l.feedback,
-              type: FieldType.multiline, maxLength: 2000),
+  /// `PATCH /tasks/submissions/:id/review` needs status (`accepted` or
+  /// `rejected`; only `accepted` awards), non-empty feedback and whole-number
+  /// xpAwarded and pointsAwarded. Accepting starts from the task's rewards.
+  Future<void> _review(
+      BuildContext context, WidgetRef ref, Json s, bool accept) async {
+    final l = context.l;
+    Json task = {};
+    if (accept) {
+      try {
+        task = asMap(await ref
+            .read(apiClientProvider)
+            .get<Object?>('/tasks/${s['taskId']}'));
+      } catch (_) {}
+      if (!context.mounted) return;
+    }
+    await openForm(
+      context,
+      title: accept ? l.approve : l.reject,
+      fields: [
+        FieldSpec('feedback', l.feedback,
+            type: FieldType.multiline, required: true, maxLength: 2000),
+        if (accept) ...[
+          FieldSpec('xpAwarded', l.xp,
+              type: FieldType.number,
+              required: true,
+              initial: task['xpReward'] ?? 0),
+          FieldSpec('pointsAwarded', l.points,
+              type: FieldType.number,
+              required: true,
+              initial: task['pointsReward'] ?? s['points'] ?? 0),
         ],
-        submit: (api, values) => api.patch<Object?>(
-            '/tasks/submissions/${s['id']}/review',
-            body: {...values, 'status': status}),
-      );
+      ],
+      submit: (api, values) => api.patch<Object?>(
+          '/tasks/submissions/${s['id']}/review',
+          body: {
+            'xpAwarded': 0,
+            'pointsAwarded': 0,
+            ...values,
+            'status': accept ? 'accepted' : 'rejected',
+          }),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => ApiList(
@@ -155,18 +204,21 @@ class _Submissions extends ConsumerWidget {
                 Text('${s['studentName']} · ${s['taskTitleEn']}',
                     style: Theme.of(context).textTheme.titleSmall),
                 Text('${s['submissionText'] ?? ''}'),
-                Text(joinParts(
-                    [context.code(s['status']), fmtDate(s['submittedAt'])])),
+                Text(joinParts([
+                  context.code(s['status']),
+                  fmtDate(s['submittedAt']),
+                  s['feedbackEn'],
+                ])),
                 if (s['status'] == 'pending')
                   OverflowBar(
                     alignment: MainAxisAlignment.end,
                     children: [
                       TextButton(
-                        onPressed: () => _review(context, s, 'rejected'),
+                        onPressed: () => _review(context, ref, s, false),
                         child: Text(context.l.reject),
                       ),
                       TextButton(
-                        onPressed: () => _review(context, s, 'approved'),
+                        onPressed: () => _review(context, ref, s, true),
                         child: Text(context.l.approve),
                       ),
                     ],

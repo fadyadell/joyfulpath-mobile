@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +14,27 @@ import '../../shared/widgets/tactile_button.dart';
 
 bool isStaff(UserRole role) =>
     role.isSupervisor || role == UserRole.instructor;
+
+/// Who may create lessons, tasks and quizzes and review submissions: the
+/// backend refuses priests (403) although they may edit and delete.
+bool canAuthor(UserRole role) =>
+    role == UserRole.admin || role == UserRole.instructor;
+
+/// What children see. Seeded and older rows use other statuses than
+/// `published` (e.g. `active`), so only drafts are hidden.
+bool isVisibleTo(UserRole role, Json row) =>
+    isStaff(role) || row['status'] != 'draft';
+
+/// `bibleReferences` is free text, or a JSON array (schema default `[]`).
+String bibleRefsText(Object? raw) {
+  final text = '${raw ?? ''}'.trim();
+  if (!text.startsWith('[')) return text;
+  try {
+    return (jsonDecode(text) as List).map((r) => '$r').join(', ');
+  } on Object {
+    return text;
+  }
+}
 
 /// Create (with [classes]) or edit a lesson.
 List<FieldSpec> _lessonFields(BuildContext context,
@@ -29,7 +52,7 @@ List<FieldSpec> _lessonFields(BuildContext context,
     FieldSpec('description', l.description,
         initial: lesson['description']),
     FieldSpec('bibleReferences', l.bibleReferences,
-        initial: lesson['bibleReferences']),
+        initial: bibleRefsText(lesson['bibleReferences'])),
     FieldSpec('xpReward', l.xpReward,
         type: FieldType.number, initial: lesson['xpReward']),
     FieldSpec('pointsReward', l.pointsReward,
@@ -59,10 +82,10 @@ class LessonsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => SectionScaffold(
-        onAdd: isStaff(role) ? () => _create(context, ref) : null,
+        onAdd: canAuthor(role) ? () => _create(context, ref) : null,
         child: ApiList(
           path: '/lessons',
-          where: (l) => isStaff(role) || l['status'] == 'published',
+          where: (l) => isVisibleTo(role, l),
           item: (context, lesson) {
             final progress = asList(lesson['progress']);
             return RowCard(
@@ -94,7 +117,7 @@ class _LessonDetail extends ConsumerWidget {
         builder: (context, data) {
           final l = context.l;
           final lesson = asMap(data);
-          final refs = '${lesson['bibleReferences'] ?? ''}';
+          final refs = bibleRefsText(lesson['bibleReferences']);
           final attachments = asList(lesson['attachments']);
           return [
             Text('${lesson['title']}',

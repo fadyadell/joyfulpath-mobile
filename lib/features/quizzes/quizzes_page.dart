@@ -9,7 +9,7 @@ import '../../shared/widgets/actions.dart';
 import '../../shared/widgets/api_view.dart';
 import '../../shared/widgets/form_page.dart';
 import '../../shared/widgets/tactile_button.dart';
-import '../lessons/lessons_page.dart' show isStaff;
+import '../lessons/lessons_page.dart' show canAuthor, isStaff, isVisibleTo;
 
 class QuizzesPage extends ConsumerWidget {
   const QuizzesPage({super.key, required this.role});
@@ -45,6 +45,9 @@ class QuizzesPage extends ConsumerWidget {
   }
 
   /// One right answer and up to three wrong ones, stored in random order.
+  /// The backend's AnswerDto declares `isCorrect` as a string, so it refuses
+  /// the boolean until that is fixed there; a string or no flag cannot
+  /// store a right answer at all.
   Future<void> _addQuestion(BuildContext context, Json quiz) {
     final l = context.l;
     return openForm(
@@ -87,10 +90,10 @@ class QuizzesPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => SectionScaffold(
-        onAdd: isStaff(role) ? () => _create(context, ref) : null,
+        onAdd: canAuthor(role) ? () => _create(context, ref) : null,
         child: ApiList(
           path: '/quizzes',
-          where: (q) => isStaff(role) || q['status'] == 'published',
+          where: (q) => isVisibleTo(role, q),
           item: (context, quiz) {
             final l = context.l;
             final questions = asList(quiz['questions']);
@@ -114,7 +117,7 @@ class QuizzesPage extends ConsumerWidget {
                 if (isStaff(role)) context.code(quiz['status']),
               ]),
               onTap: canTake ? () => _take(context, ref, quiz) : null,
-              trailing: isStaff(role)
+              trailing: canAuthor(role)
                   ? IconButton(
                       tooltip: l.addQuestion,
                       icon: const Icon(Icons.playlist_add),
@@ -156,9 +159,12 @@ class _QuizPlayerState extends ConsumerState<QuizPlayer> {
       (api) => api.post(
         '/quizzes/attempts/${widget.attemptId}/submit',
         body: {
+          // `answer` is the Answer id for choice questions; the backend
+          // refuses empty answers, so unanswered questions are left out.
           'answers': [
             for (final a in _answers.entries)
-              {'questionId': a.key, 'answer': a.value},
+              if (a.value.trim().isNotEmpty)
+                {'questionId': a.key, 'answer': a.value.trim()},
           ],
         },
       ),

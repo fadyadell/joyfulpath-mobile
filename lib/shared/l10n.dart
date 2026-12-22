@@ -14,7 +14,7 @@ extension L10nContext on BuildContext {
         'late' => l.stLate,
         'excused' => l.stExcused,
         'pending' => l.stPending,
-        'approved' => l.stApproved,
+        'approved' || 'accepted' => l.stApproved,
         'rejected' => l.stRejected,
         'fulfilled' => l.stFulfilled,
         'completed' => l.stCompleted,
