@@ -474,6 +474,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get history => 'السجل';
 
   @override
+  String get alreadyMarked =>
+      'الحضور متسجّل النهارده بالفعل، ومفيش حاجة اتغيّرت.';
+
+  @override
   String get chooseClass => 'اختار فصل';
 
   @override

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:joyfulpath_mobile/core/auth/user_role.dart';
 import 'package:joyfulpath_mobile/core/localization/app_localizations_ar.dart';
 import 'package:joyfulpath_mobile/core/routing/nav_items.dart';
+import 'package:joyfulpath_mobile/shared/widgets/tactile_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/app.dart';
@@ -357,6 +358,54 @@ void main() {
       await tester.tap(find.text(ar.cancelAttend));
       await tester.pumpAndSettle();
       sent(api, 'DELETE', '/events/e1/rsvp');
+    });
+  });
+
+  group('attendance', () {
+    testWidgets('a register sends classId and records only',
+        (tester) async {
+      final api = fakeApi({
+        'GET /classes': [classRow],
+        'GET /classes/c1': classRow,
+        'GET /attendance/class/c1': <Object>[],
+        'POST /attendance/manual': {
+          'message': 'Attendance submitted successfully',
+          'records': <Object>[],
+        },
+      });
+      await openSection(
+          tester, UserRole.instructor, NavSection.attendance, api);
+      await tester.tap(find.text('فصل مارجرجس'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TactileButton, ar.markAttendance));
+      await tester.pumpAndSettle();
+      await save(tester);
+
+      expect(sent(api, 'POST', '/attendance/manual').data, {
+        'classId': 'c1',
+        'records': [
+          {'studentId': 's1', 'status': 'present'},
+        ],
+      });
+      expect(find.text(ar.alreadyMarked), findsOneWidget);
+    });
+
+    testWidgets('a parent sees each child\'s attendance', (tester) async {
+      final api = fakeApi({
+        'GET /parent/children': {
+          'children': [kid],
+        },
+        '/parent/attendance?child=s1': {
+          'summary': {'total': 4, 'present': 3, 'attendanceRate': 75},
+          'attendance': [
+            {'id': 'a1', 'date': '2026-06-28', 'status': 'present'},
+          ],
+        },
+      });
+      await openSection(tester, UserRole.parent, NavSection.attendance, api);
+      expect(find.text('مينا عادل'), findsOneWidget);
+      expect(find.textContaining('75%'), findsOneWidget);
+      expect(find.textContaining('3/4'), findsOneWidget);
     });
   });
 }

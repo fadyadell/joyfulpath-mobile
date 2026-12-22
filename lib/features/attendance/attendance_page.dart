@@ -8,6 +8,7 @@ import '../../shared/widgets/actions.dart';
 import '../../shared/widgets/api_view.dart';
 import '../../shared/widgets/form_page.dart';
 import '../../shared/widgets/tactile_button.dart';
+import '../students/student_detail_page.dart';
 
 /// A student's own records. They check in by typing the code the instructor
 /// shows (`POST /attendance/qr/scan`), as on the web.
@@ -42,6 +43,40 @@ class MyAttendancePage extends ConsumerWidget {
               ),
           ];
         },
+      );
+}
+
+/// A parent's children (`GET /parent/children`) with each one's attendance
+/// (`GET /parent/attendance?child=`). Tapping opens the child's page.
+class ParentAttendancePage extends StatelessWidget {
+  const ParentAttendancePage({super.key});
+
+  @override
+  Widget build(BuildContext context) => ApiList(
+        path: '/parent/children',
+        select: (d) => d['children'],
+        header: [SectionTitle(context.l.myChildren)],
+        item: (context, child) => ApiBlock(
+          path: '/parent/attendance?child=${child['id']}',
+          builder: (context, data) {
+            final l = context.l;
+            final d = asMap(data);
+            final summary = asMap(d['summary']);
+            final last = asList(d['attendance']).firstOrNull;
+            return RowCard(
+              icon: Icons.child_care,
+              title: personName(child),
+              subtitle: joinParts([
+                '${l.attendanceRate}: ${summary['attendanceRate'] ?? 0}%',
+                '${l.stPresent}: ${summary['present'] ?? 0}/'
+                    '${summary['total'] ?? 0}',
+                if (last != null)
+                  '${context.code(last['status'])} ${fmtDate(last['date'])}',
+              ]),
+              onTap: () => StudentDetailPage.open(context, child),
+            );
+          },
+        ),
       );
 }
 
@@ -141,6 +176,10 @@ class _MarkSheetState extends ConsumerState<_MarkSheet> {
   Future<void> _save(List<Json> students) async {
     final navigator = Navigator.of(context);
     setState(() => _busy = true);
+    final l = context.l;
+    final messenger = ScaffoldMessenger.of(context);
+    // Children already recorded today are skipped by the server and left
+    // out of `records`, so an empty list means nothing changed.
     final ok = await runAction(
       context,
       ref,
@@ -157,6 +196,11 @@ class _MarkSheetState extends ConsumerState<_MarkSheet> {
     );
     if (!mounted) return;
     if (ok != null) {
+      if (asList(asMap(ok)['records']).isEmpty) {
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(l.alreadyMarked)));
+      }
       navigator.pop();
     } else {
       setState(() => _busy = false);

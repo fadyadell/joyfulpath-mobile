@@ -474,6 +474,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get history => 'History';
 
   @override
+  String get alreadyMarked => 'Already recorded today; nothing was changed.';
+
+  @override
   String get chooseClass => 'Choose a class';
 
   @override

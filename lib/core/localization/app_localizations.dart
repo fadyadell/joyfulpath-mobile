@@ -1019,6 +1019,12 @@ abstract class AppLocalizations {
   /// **'السجل'**
   String get history;
 
+  /// No description provided for @alreadyMarked.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحضور متسجّل النهارده بالفعل، ومفيش حاجة اتغيّرت.'**
+  String get alreadyMarked;
+
   /// No description provided for @chooseClass.
   ///
   /// In ar, this message translates to:

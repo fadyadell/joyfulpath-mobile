@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/attendance/attendance_page.dart';
 import '../../features/classes/classes_page.dart';
-import '../../features/dashboard/role_home_page.dart';
 import '../../features/events/events_page.dart';
 import '../../features/games/games_page.dart';
 import '../../features/gamification/gamification_pages.dart';
@@ -26,9 +25,7 @@ Widget sectionPage(NavSection section, UserRole role) => switch (section) {
       NavSection.quizzes => QuizzesPage(role: role),
       NavSection.attendance => switch (role) {
           UserRole.student => const MyAttendancePage(),
-          // A parent reads attendance per child, from the child's page.
-          UserRole.parent => const SingleChildScrollView(
-              padding: EdgeInsets.all(12), child: ParentDashboard()),
+          UserRole.parent => const ParentAttendancePage(),
           _ => const ClassAttendancePage(),
         },
       NavSection.store || NavSection.rewards => StorePage(role: role),

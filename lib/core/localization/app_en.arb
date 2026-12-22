@@ -155,6 +155,7 @@
   "sendCode": "Record my attendance",
   "codeValid": "Valid for 15 minutes",
   "history": "History",
+  "alreadyMarked": "Already recorded today; nothing was changed.",
   "chooseClass": "Choose a class",
   "newLesson": "New lesson",
   "content": "Lesson text",
