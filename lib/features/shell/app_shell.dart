@@ -10,10 +10,25 @@ import '../notifications/notifications_page.dart';
 
 /// App bar and role-based bottom navigation around every signed-in screen.
 class AppShell extends ConsumerWidget {
-  const AppShell({super.key, required this.location, required this.child});
+  const AppShell({
+    super.key,
+    required this.location,
+    required this.child,
+    this.navigator,
+  });
 
   final String location;
   final Widget child;
+
+  /// The navigator [child] holds. Pages opened from a section are pushed
+  /// there without a route of their own, so going to another tab would leave
+  /// them on top; [_goTo] closes them first.
+  final GlobalKey<NavigatorState>? navigator;
+
+  void _goTo(GoRouter router, String path) {
+    navigator?.currentState?.popUntil((route) => route.settings is Page);
+    router.go(path);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,7 +68,7 @@ class AppShell extends ConsumerWidget {
         selectedIndex: barIndex < 0 ? bar.length : barIndex,
         onDestinationSelected: (i) {
           if (i < bar.length) {
-            context.go(bar[i].path);
+            _goTo(GoRouter.of(context), bar[i].path);
           } else {
             _showMore(
                 context,
@@ -93,7 +108,7 @@ class AppShell extends ConsumerWidget {
                 selected: s == current,
                 onTap: () {
                   Navigator.of(sheet).pop();
-                  router.go(s.path);
+                  _goTo(router, s.path);
                 },
               ),
           ],

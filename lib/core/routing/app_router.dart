@@ -68,6 +68,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen<AuthState>(authControllerProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
+  // The tabs' navigator, so a tab can close the pages opened above a section.
+  final shellNavigator = GlobalKey<NavigatorState>(debugLabel: 'shell');
+
   return GoRouter(
     initialLocation: Routes.splash,
     refreshListenable: refresh,
@@ -97,8 +100,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const CompleteProfilePage(),
       ),
       ShellRoute(
-        builder: (_, state, child) =>
-            AppShell(location: state.uri.path, child: child),
+        navigatorKey: shellNavigator,
+        builder: (_, state, child) => AppShell(
+            location: state.uri.path,
+            navigator: shellNavigator,
+            child: child),
         routes: [
           GoRoute(path: Routes.home, builder: (_, _) => const RoleHomePage()),
           GoRoute(
