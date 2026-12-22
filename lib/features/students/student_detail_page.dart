@@ -4,8 +4,9 @@ import '../../shared/data/api_data.dart';
 import '../../shared/l10n.dart';
 import '../../shared/widgets/api_view.dart';
 
-/// `GET /students/:id`: profile, parents, classes, attendance and progress.
-/// The backend limits who may read which child.
+/// One child's attendance and progress, from `GET /parent/attendance` and
+/// `GET /parent/reports`. Parents may open their own children; staff any child
+/// they may see. The backend decides.
 class StudentDetailPage extends StatelessWidget {
   const StudentDetailPage({super.key, required this.id});
 
@@ -17,58 +18,55 @@ class StudentDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiView(
-        path: '/students/$id',
+        path: '/parent/attendance?child=$id',
         builder: (context, data) {
           final l = context.l;
-          final s = asMap(data);
-          final attendance = asMap(s['attendance']);
-          final progress = asMap(s['progress']);
+          final d = asMap(data);
+          final s = asMap(d['profile']);
+          final summary = asMap(d['summary']);
+          final records = asList(d['attendance']);
           return [
-            RowCard(
-              icon: Icons.person,
-              title: personName(s),
-              subtitle: joinParts(
-                  [s['username'], s['phone'], s['school'], s['schoolYear']]),
-            ),
+            RowCard(icon: Icons.person, title: personName(s)),
             StatGrid({
               l.xp: s['totalXp'],
               l.points: s['totalPoints'],
               l.streak: s['currentStreak'],
-              l.attendanceRate: attendance['rate'],
+              l.attendanceRate: summary['attendanceRate'],
             }),
-            SectionTitle(l.parentsTitle),
-            for (final p in asList(s['parents']))
-              RowCard(
-                title: personName(p),
-                subtitle: joinParts([
-                  p['relation'] == 'father' ? l.father : l.mother,
-                  p['phone'],
-                ]),
-              ),
-            SectionTitle(l.classesTitle),
-            for (final c in asList(s['classes']))
-              RowCard(
-                title: '${c['name']}',
-                subtitle: asList(c['instructors']).map(personName).join(', '),
-              ),
             SectionTitle(l.navAttendance),
-            for (final a in asList(attendance['recent']))
+            if (records.isEmpty) Text(l.emptyList),
+            for (final a in records.take(30))
               RowCard(
                 title: context.code(a['status']),
-                subtitle: joinParts([a['className'], fmtDate(a['date'])]),
+                subtitle: joinParts(
+                    [a['className'], fmtDate(a['date']), a['notes']]),
               ),
-            SectionTitle(l.navTasks),
-            for (final t in asList(progress['taskSubmissions']))
-              RowCard(
-                title: '${t['title']}',
-                subtitle: context.code(t['status']),
-              ),
-            SectionTitle(l.navQuizzes),
-            for (final q in asList(progress['quizAttempts']))
-              RowCard(
-                title: '${q['title']}',
-                subtitle: '${(q['percentage'] as num?)?.round() ?? 0}%',
-              ),
+            ApiBlock(
+              path: '/parent/reports?child=$id',
+              builder: (context, data) {
+                final r = asMap(data);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SectionTitle(l.navLessons),
+                    for (final p in asList(r['progress']))
+                      RowCard(
+                        title: '${asMap(p['lessons'])['title'] ?? ''}',
+                        subtitle: context.code(p['status']),
+                      ),
+                    SectionTitle(l.navQuizzes),
+                    for (final q in asList(r['quizzes']))
+                      RowCard(
+                        title: '${asMap(q['quizzes'])['title'] ?? ''}',
+                        subtitle: joinParts([
+                          '${(num.tryParse('${q['percentage']}') ?? 0).round()}%',
+                          q['passed'] == true ? l.passed : l.failed,
+                        ]),
+                      ),
+                  ],
+                );
+              },
+            ),
           ];
         },
       );

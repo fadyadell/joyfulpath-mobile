@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/auth/auth_controller.dart';
 import '../../core/auth/user_role.dart';
 import '../../shared/data/api_data.dart';
 import '../../shared/data/options.dart';
@@ -14,10 +15,18 @@ import 'student_detail_page.dart';
 
 /// A search box above a server-side searched list.
 class SearchableList extends StatefulWidget {
-  const SearchableList({super.key, required this.path, required this.item});
+  const SearchableList({
+    super.key,
+    required this.path,
+    required this.item,
+    this.param = 'search',
+  });
 
-  /// Without the `search` parameter.
+  /// Without the search parameter.
   final String path;
+
+  /// The query parameter the endpoint searches by.
+  final String param;
   final Widget Function(BuildContext context, Json row) item;
 
   @override
@@ -59,7 +68,7 @@ class _SearchableListState extends State<SearchableList> {
           child: ApiList(
             path: _term.isEmpty
                 ? widget.path
-                : '${widget.path}${join}search=${Uri.encodeQueryComponent(_term)}',
+                : '${widget.path}$join${widget.param}=${Uri.encodeQueryComponent(_term)}',
             item: widget.item,
           ),
         ),
@@ -68,34 +77,33 @@ class _SearchableListState extends State<SearchableList> {
   }
 }
 
-/// Children visible to staff. Excel import stays on the web.
+/// Children visible to staff. Admins and priests add, edit and archive
+/// them; instructors only read (the backend refuses them). Excel import
+/// stays on the web.
 class StudentsPage extends ConsumerWidget {
   const StudentsPage({super.key, required this.role});
 
   final UserRole role;
 
+  bool get _canManage => role.isSupervisor;
+
   Future<void> _create(BuildContext context, WidgetRef ref) async {
     final l = context.l;
     final classes = await classOptions(context, ref);
     if (classes == null || !context.mounted) return;
-    Json credentials = {};
+    Json created = {};
     final saved = await openForm(
       context,
       title: l.newStudent,
       fields: [
         FieldSpec('studentName', l.studentName,
             required: true, minLength: 2, maxLength: 200),
-        // Instructors may only add children to their own classes.
+        FieldSpec('username', l.username,
+            required: true, minLength: 3, maxLength: 50),
         FieldSpec('classId', l.className,
-            type: FieldType.choice,
-            options: classes,
-            required: role == UserRole.instructor),
-        FieldSpec('gender', l.gender,
-            type: FieldType.choice,
-            options: {'male': l.male, 'female': l.female}),
+            type: FieldType.choice, options: classes),
         FieldSpec('dateOfBirth', l.dateOfBirth, type: FieldType.date),
         FieldSpec('year', l.schoolYear, maxLength: 100),
-        FieldSpec('school', l.school, maxLength: 150),
         FieldSpec('phone', l.phone, maxLength: 20),
         FieldSpec('address', l.address, maxLength: 300),
         FieldSpec('fatherName', l.fatherName, maxLength: 200),
@@ -104,14 +112,15 @@ class StudentsPage extends ConsumerWidget {
         FieldSpec('motherPhone', l.motherPhone, maxLength: 20),
       ],
       submit: (api, values) async {
-        credentials =
-            asMap(await api.post<Object?>('/students', body: values));
+        created = asMap(await api.post<Object?>('/students', body: values));
       },
     );
     if (!saved || !context.mounted) return;
+    // Without a password in the request the server makes one-time passwords
+    // for the child and for any parent account it created.
     for (final c in [
-      ...asList(credentials['students']),
-      ...asList(credentials['parents']),
+      if (created['temporaryPassword'] != null) created,
+      ...asList(created['parentCredentials']),
     ]) {
       if (!context.mounted) return;
       await showCredentials(
@@ -119,50 +128,71 @@ class StudentsPage extends ConsumerWidget {
     }
   }
 
-  Future<void> _edit(BuildContext context, Json s) => openForm(
-        context,
-        title: context.l.edit,
-        fields: [
-          for (final f in [
-            ('displayName', context.l.displayName, s['displayName']),
-            ('year', context.l.schoolYear, s['schoolYear']),
-            ('school', context.l.school, s['school']),
-            ('phone', context.l.phone, s['phone']),
-          ])
-            FieldSpec(f.$1, f.$2, initial: f.$3),
-        ],
-        submit: (api, values) =>
-            api.patch<Object?>('/students/${s['id']}', body: values),
-      );
+  /// The list row lacks the address and school year, so read the account.
+  Future<void> _edit(BuildContext context, WidgetRef ref, Json row) async {
+    final l = context.l;
+    Json s;
+    try {
+      s = asMap(await ref
+          .read(apiClientProvider)
+          .get<Object?>('/users/${row['id']}'));
+    } catch (_) {
+      s = row;
+    }
+    if (!context.mounted) return;
+    await openForm(
+      context,
+      title: l.edit,
+      fields: [
+        for (final f in [
+          ('displayName', l.displayName, s['displayName']),
+          ('year', l.schoolYear, s['schoolYear']),
+          ('phone', l.phone, s['phone']),
+          ('address', l.address, s['address']),
+        ])
+          FieldSpec(f.$1, f.$2, initial: f.$3),
+      ],
+      submit: (api, values) =>
+          api.patch<Object?>('/students/${row['id']}', body: values),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => SectionScaffold(
-        onAdd: () => _create(context, ref),
+        onAdd: _canManage ? () => _create(context, ref) : null,
         child: SearchableList(
           path: '/students?take=200',
           item: (context, s) => RowCard(
             icon: Icons.person,
             title: personName(s),
             subtitle: joinParts([
-              asList(s['classes']).map((c) => c['name']).join(', '),
-              s['schoolYear'],
+              s['username'],
+              asMap(s['currentLevel'])['title'],
+              '${context.l.xp}: ${s['totalXp'] ?? 0}',
             ]),
             onTap: () => StudentDetailPage.open(context, s),
-            trailing: PopupMenuButton<String>(
-              onSelected: (action) async {
-                if (action == 'edit') {
-                  await _edit(context, s);
-                } else if (await confirm(context, context.l.confirmDelete) &&
-                    context.mounted) {
-                  await runAction(context, ref,
-                      (api) => api.delete('/students/${s['id']}'));
-                }
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(value: 'edit', child: Text(context.l.edit)),
-                PopupMenuItem(value: 'delete', child: Text(context.l.delete)),
-              ],
-            ),
+            trailing: !_canManage
+                ? null
+                : PopupMenuButton<String>(
+                    onSelected: (action) async {
+                      if (action == 'edit') {
+                        await _edit(context, ref, s);
+                      } else if (await confirm(
+                              context, context.l.confirmDelete) &&
+                          context.mounted) {
+                        // Archives the account (`DELETE /users/:id`); there
+                        // is no `DELETE /students/:id`.
+                        await runAction(context, ref,
+                            (api) => api.delete('/users/${s['id']}'));
+                      }
+                    },
+                    itemBuilder: (context) => [
+                      PopupMenuItem(
+                          value: 'edit', child: Text(context.l.edit)),
+                      PopupMenuItem(
+                          value: 'delete', child: Text(context.l.delete)),
+                    ],
+                  ),
           ),
         ),
       );

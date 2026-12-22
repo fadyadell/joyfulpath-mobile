@@ -10,17 +10,21 @@ import 'package:material_ui/material_ui.dart';
 import '../helpers/app.dart';
 import '../helpers/fakes.dart';
 
-/// Answers `METHOD /path` from [routes]; anything else gets `{}`.
+/// Answers from [routes], keyed `METHOD /path` (query ignored) or by the
+/// exact path with its query; anything else gets `{}`.
 FakeAdapter fakeApi(Map<String, Object> routes) => FakeAdapter((o) {
-      final key = '${o.method} ${o.path}';
-      final body = routes[key] ?? routes[o.path] ?? <String, Object>{};
+      final bare = o.path.split('?').first;
+      final body = routes[o.path] ??
+          routes['${o.method} $bare'] ??
+          <String, Object>{};
       return jsonBody(jsonEncode(body), 200);
     });
 
 /// Signs in as [role] and opens [section].
 Future<void> openSection(WidgetTester tester, UserRole role,
     NavSection section, FakeAdapter adapter) async {
-  tester.view.physicalSize = const Size(400, 900);
+  // Tall, so long forms fit without scrolling.
+  tester.view.physicalSize = const Size(400, 1600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final store = MemorySessionStore();
@@ -93,6 +97,149 @@ void main() {
       await tester.tap(find.text('تمام'));
       await tester.pumpAndSettle();
       sent(api, 'DELETE', '/classes/c1/students/s1');
+    });
+  });
+
+  group('students', () {
+    const listed = {
+      'data': [
+        {...kid, 'username': 'mina', 'totalXp': 40},
+      ],
+      'total': 1,
+      'skip': 0,
+      'take': 200,
+    };
+
+    testWidgets('a new child is sent with a username and its logins shown',
+        (tester) async {
+      final api = fakeApi({
+        'GET /students': listed,
+        'GET /classes': [classRow],
+        'POST /students': {
+          'id': 's2',
+          'username': 'kid2',
+          'temporaryPassword': 'Abc23456xy',
+          'parentCredentials': [
+            {'username': 'mother_0100', 'temporaryPassword': 'Pqr23456xy'},
+          ],
+        },
+      });
+      await openSection(tester, UserRole.priest, NavSection.students, api);
+      expect(find.text('مينا عادل'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('إضافة'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+          find.byKey(const Key('field-studentName')), 'كيرلس');
+      await tester.enterText(find.byKey(const Key('field-username')), 'kid2');
+      await tester.enterText(
+          find.byKey(const Key('field-motherPhone')), '0100');
+      await save(tester);
+
+      expect(sent(api, 'POST', '/students').data, {
+        'studentName': 'كيرلس',
+        'username': 'kid2',
+        'motherPhone': '0100',
+      });
+      expect(find.textContaining('Abc23456xy'), findsOneWidget);
+      await tester.tap(find.text('تمام'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Pqr23456xy'), findsOneWidget);
+    });
+
+    testWidgets('deleting a child archives the account', (tester) async {
+      final api = fakeApi({'GET /students': listed});
+      await openSection(tester, UserRole.admin, NavSection.students, api);
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('حذف'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('تمام'));
+      await tester.pumpAndSettle();
+      sent(api, 'DELETE', '/users/s1');
+    });
+
+    testWidgets('instructors only read the list', (tester) async {
+      final api = fakeApi({'GET /students': listed});
+      await openSection(
+          tester, UserRole.instructor, NavSection.students, api);
+      expect(find.text('مينا عادل'), findsOneWidget);
+      expect(find.byTooltip('إضافة'), findsNothing);
+      expect(find.byType(PopupMenuButton<String>), findsNothing);
+    });
+
+    testWidgets('a child\'s page reads the parent attendance and reports',
+        (tester) async {
+      final api = fakeApi({
+        'GET /students': listed,
+        '/parent/attendance?child=s1': {
+          'profile': {...kid, 'totalXp': 40},
+          'summary': {'total': 1, 'present': 1, 'attendanceRate': 100},
+          'attendance': [
+            {'id': 'a1', 'date': '2026-06-28', 'status': 'present'},
+          ],
+        },
+        '/parent/reports?child=s1': {
+          'progress': <Object>[],
+          'quizzes': [
+            {
+              'id': 'q1',
+              'percentage': 66.6,
+              'passed': false,
+              'quizzes': {'id': 'z', 'title': 'اختبار الخلق'},
+            },
+          ],
+        },
+      });
+      await openSection(tester, UserRole.admin, NavSection.students, api);
+      await tester.tap(find.text('مينا عادل'));
+      await tester.pumpAndSettle();
+      expect(find.text('100'), findsOneWidget);
+      expect(find.text('اختبار الخلق'), findsOneWidget);
+      expect(find.textContaining('67%'), findsOneWidget);
+    });
+  });
+
+  group('users', () {
+    final users = {
+      'data': [
+        {
+          ...kid,
+          'id': 'u9',
+          'username': 'mina',
+          'role': 'student',
+          'isActive': true,
+        },
+      ],
+      'total': 1,
+      'page': 1,
+      'limit': 100,
+    };
+
+    testWidgets('search goes by name', (tester) async {
+      final api = fakeApi({'GET /users': users});
+      await openSection(tester, UserRole.admin, NavSection.users, api);
+      await tester.enterText(find.byType(TextField), 'Mi');
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      expect(api.requests.last.path, '/users?limit=100&name=Mi');
+    });
+
+    testWidgets('a reset sends a new password and shows it once',
+        (tester) async {
+      final api = fakeApi({'GET /users': users});
+      await openSection(tester, UserRole.admin, NavSection.users, api);
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('إعادة تعيين كلمة المرور'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('تمام'));
+      await tester.pumpAndSettle();
+
+      final body = sent(api, 'POST', '/users/u9/reset-password').data as Map;
+      final password = body['password'] as String;
+      expect(password.length, greaterThanOrEqualTo(8));
+      expect(find.textContaining(password), findsOneWidget);
     });
   });
 }

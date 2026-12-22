@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,8 +12,19 @@ import '../../shared/widgets/api_view.dart';
 import '../../shared/widgets/form_page.dart';
 import '../students/students_page.dart' show SearchableList;
 
-/// Account management for admins. The backend caps a page at 100, so search
-/// finds anyone beyond the first hundred.
+/// A one-time password like the server's: no look-alike characters, so it is
+/// easy to read out. The backend wants at least 8 characters.
+String temporaryPassword([int length = 10]) {
+  const alphabet = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  final random = Random.secure();
+  return String.fromCharCodes([
+    for (var i = 0; i < length; i++)
+      alphabet.codeUnitAt(random.nextInt(alphabet.length)),
+  ]);
+}
+
+/// Account management for admins. Search goes by name (`?name=`, matched
+/// case-sensitively by the backend), so it finds anyone beyond the first page.
 class UsersPage extends ConsumerWidget {
   const UsersPage({super.key});
 
@@ -37,6 +50,8 @@ class UsersPage extends ConsumerWidget {
         FieldSpec('email', l.email),
         FieldSpec('phone', l.phone, maxLength: 30),
       ],
+      // Sent without a password: the server makes a one-time one and returns
+      // it once as `temporaryPassword`.
       submit: (api, values) async {
         created = asMap(await api.post<Object?>('/users', body: values));
       },
@@ -77,11 +92,13 @@ class UsersPage extends ConsumerWidget {
         if (!await confirm(context, l.resetPassword) || !context.mounted) {
           return;
         }
-        final result = asMap(await runAction(context, ref,
-            (api) => api.post('$path/reset-password', body: {})));
-        if (result['temporaryPassword'] != null && context.mounted) {
-          await showCredentials(context, '${result['username']}',
-              '${result['temporaryPassword']}');
+        // The server sets the password it is given and returns no password.
+        final password = temporaryPassword();
+        final result = await runAction(context, ref,
+            (api) => api.post('$path/reset-password',
+                body: {'password': password}));
+        if (result != null && context.mounted) {
+          await showCredentials(context, '${u['username']}', password);
         }
       case 'delete':
         if (!await confirm(context, l.confirmDelete) || !context.mounted) {
@@ -96,6 +113,7 @@ class UsersPage extends ConsumerWidget {
         onAdd: () => _create(context),
         child: SearchableList(
           path: '/users?limit=100',
+          param: 'name',
           item: (context, u) {
             final l = context.l;
             final role = UserRole.tryParse(u['role'] as String?);
