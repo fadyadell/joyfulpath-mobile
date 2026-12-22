@@ -8,7 +8,8 @@ import '../../shared/widgets/actions.dart';
 import '../../shared/widgets/api_view.dart';
 import '../../shared/widgets/form_page.dart';
 
-/// Upcoming events with RSVP; admins and priests manage them.
+/// Upcoming events with RSVP; admins and priests manage them. Anyone may sign
+/// up; `GET /events/rsvp` lists the events the caller signed up for.
 class EventsPage extends ConsumerWidget {
   const EventsPage({super.key, required this.role});
 
@@ -60,14 +61,21 @@ class EventsPage extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => SectionScaffold(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rsvp = asMap(ref.watch(apiGetProvider('/events/rsvp')).value);
+    final registered = {
+      for (final id in rsvp['registeredEvents'] as List? ?? const []) '$id',
+    };
+    return SectionScaffold(
         onAdd: role.isSupervisor ? () => _edit(context) : null,
         child: ApiList(
           path: '/events',
           item: (context, e) {
             final l = context.l;
-            final going = e['hasRsvp'] == true;
-            final full = e['isFull'] == true && !going;
+            final going = registered.contains('${e['id']}');
+            final capacity = (e['maxCapacity'] as num?) ?? 0;
+            final taken = (e['currentRsvp'] as num?) ?? 0;
+            final full = !going && capacity > 0 && taken >= capacity;
             return Card(
               child: Padding(
                 padding: const EdgeInsets.all(12),
@@ -129,4 +137,5 @@ class EventsPage extends ConsumerWidget {
           },
         ),
       );
+  }
 }

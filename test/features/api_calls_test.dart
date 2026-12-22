@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:joyfulpath_mobile/core/auth/user_role.dart';
+import 'package:joyfulpath_mobile/core/localization/app_localizations_ar.dart';
 import 'package:joyfulpath_mobile/core/routing/nav_items.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,6 +35,9 @@ Future<void> openSection(WidgetTester tester, UserRole role,
   GoRouter.of(tester.element(find.byType(NavigationBar))).go(section.path);
   await tester.pumpAndSettle();
 }
+
+/// The app runs in Arabic in tests.
+final ar = AppLocalizationsAr();
 
 RequestOptions sent(FakeAdapter adapter, String method, String path) =>
     adapter.requests.singleWhere((r) => r.method == method && r.path == path);
@@ -321,6 +325,38 @@ void main() {
       await tester.tap(find.text('احفظ تكوين 1:1'));
       await tester.pumpAndSettle();
       expect(find.text('ابعت إجابتك'), findsNothing);
+    });
+  });
+
+  group('events', () {
+    Map<String, Object> event(String id, int taken) => {
+          'id': id,
+          'title': 'رحلة $id',
+          'description': 'وصف',
+          'type': 'camp',
+          'date': '2027-02-01T00:00:00.000Z',
+          'time': '10:00',
+          'endTime': '12:00',
+          'location': 'الدير',
+          'maxCapacity': 2,
+          'currentRsvp': taken,
+          'isPublic': true,
+        };
+
+    testWidgets('sign-ups come from GET /events/rsvp', (tester) async {
+      final api = fakeApi({
+        'GET /events': [event('e1', 1), event('e2', 2)],
+        'GET /events/rsvp': {
+          'registeredEvents': ['e1'],
+        },
+      });
+      await openSection(tester, UserRole.student, NavSection.events, api);
+      expect(find.text(ar.cancelAttend), findsOneWidget);
+      expect(find.text(ar.full), findsOneWidget);
+
+      await tester.tap(find.text(ar.cancelAttend));
+      await tester.pumpAndSettle();
+      sent(api, 'DELETE', '/events/e1/rsvp');
     });
   });
 }
