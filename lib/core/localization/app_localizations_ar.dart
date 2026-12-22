@@ -432,6 +432,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gradeLevel => 'المرحلة';
 
   @override
+  String get academicYear => 'سنة الخدمة (مثلاً 2026)';
+
+  @override
   String get maxStudents => 'أقصى عدد';
 
   @override

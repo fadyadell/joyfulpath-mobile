@@ -19,12 +19,28 @@ List<FieldSpec> _classFields(BuildContext context, [Json c = const {}]) {
         type: FieldType.multiline,
         initial: c['description'],
         maxLength: 1000),
+    // Required by the backend (`Class.academicYear`).
+    FieldSpec('academicYear', l.academicYear,
+        required: true,
+        initial: c['academicYear'] ?? '${DateTime.now().year}',
+        maxLength: 20),
     FieldSpec('gradeLevel', l.gradeLevel,
         initial: c['gradeLevel'], maxLength: 100),
     FieldSpec('maxStudents', l.maxStudents,
         type: FieldType.number, initial: c['maxStudents']),
   ];
 }
+
+/// Admins and instructors create, edit and delete classes and add or remove
+/// children; the backend refuses priests (403).
+bool canManageClasses(UserRole role) =>
+    role == UserRole.admin || role == UserRole.instructor;
+
+/// `members[]` holds children and instructors, told apart by `role`.
+List<Json> classMembers(Json c, String role) => [
+      for (final m in asList(c['members']))
+        if (m['role'] == role) m,
+    ];
 
 class ClassesPage extends ConsumerWidget {
   const ClassesPage({super.key, required this.role});
@@ -33,7 +49,9 @@ class ClassesPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => SectionScaffold(
-        onAdd: () => openForm(
+        onAdd: !canManageClasses(role)
+            ? null
+            : () => openForm(
           context,
           title: context.l.newClass,
           fields: _classFields(context),
@@ -46,7 +64,7 @@ class ClassesPage extends ConsumerWidget {
             title: '${c['name']}',
             subtitle: joinParts([
               c['gradeLevel'],
-              '${context.l.membersCount}: ${c['studentCount'] ?? 0}',
+              '${context.l.membersCount}: ${classMembers(c, 'student').length}',
             ]),
             onTap: () => openPage(context, '${c['name']}',
                 ClassDetail(id: '${c['id']}', role: role)),
@@ -61,34 +79,28 @@ class ClassDetail extends ConsumerWidget {
   final String id;
   final UserRole role;
 
-  Future<void> _addMember(
-      BuildContext context, WidgetRef ref, String kind) async {
+  /// Only children can be added; the backend has no route for instructors.
+  Future<void> _addStudent(
+      BuildContext context, WidgetRef ref, Set<String> current) async {
     final options = await loadOptions(
-      context,
-      ref,
-      kind == 'students'
-          ? '/students?take=200'
-          : '/users?role=instructor&limit=100',
-      personName,
-    );
+        context, ref, '/students?take=200', personName);
     if (options == null || !context.mounted) return;
+    options.removeWhere((key, _) => current.contains(key));
     final picked = await pickOne(context, options);
     if (picked == null || !context.mounted) return;
     await runAction(
-        context, ref, (api) => api.post('/classes/$id/$kind/$picked'));
+        context, ref, (api) => api.post('/classes/$id/students/$picked'));
   }
 
-  Widget _member(BuildContext context, WidgetRef ref, Json user, String kind,
-          {bool removable = true}) =>
+  Widget _student(BuildContext context, WidgetRef ref, Json user,
+          {required bool manage}) =>
       RowCard(
         icon: Icons.person,
         title: personName(user),
-        subtitle: '${user['phone'] ?? ''}',
-        onTap: kind == 'students'
-            ? () => StudentDetailPage.open(context, user)
-            : null,
-        trailing: removable
-            ? IconButton(
+        onTap: () => StudentDetailPage.open(context, user),
+        trailing: !manage
+            ? null
+            : IconButton(
                 tooltip: context.l.remove,
                 icon: const Icon(Icons.person_remove),
                 onPressed: () async {
@@ -96,11 +108,13 @@ class ClassDetail extends ConsumerWidget {
                       !context.mounted) {
                     return;
                   }
-                  await runAction(context, ref,
-                      (api) => api.delete('/classes/$id/$kind/${user['id']}'));
+                  await runAction(
+                      context,
+                      ref,
+                      (api) =>
+                          api.delete('/classes/$id/students/${user['id']}'));
                 },
-              )
-            : null,
+              ),
       );
 
   @override
@@ -109,40 +123,41 @@ class ClassDetail extends ConsumerWidget {
         builder: (context, data) {
           final l = context.l;
           final c = asMap(data);
-          final supervisor = role.isSupervisor;
+          final manage = canManageClasses(role);
+          final students = classMembers(c, 'student');
           return [
             RowCard(
               title: '${c['name']}',
-              subtitle: joinParts([c['description'], c['academicYear']]),
-              trailing: IconButton(
-                tooltip: l.edit,
-                icon: const Icon(Icons.edit),
-                onPressed: () => openForm(
-                  context,
-                  title: l.edit,
-                  fields: _classFields(context, c),
-                  submit: (api, values) =>
-                      api.patch<Object?>('/classes/$id', body: values),
-                ),
-              ),
+              subtitle: joinParts(
+                  [c['description'], c['gradeLevel'], c['academicYear']]),
+              trailing: !manage
+                  ? null
+                  : IconButton(
+                      tooltip: l.edit,
+                      icon: const Icon(Icons.edit),
+                      onPressed: () => openForm(
+                        context,
+                        title: l.edit,
+                        fields: _classFields(context, c),
+                        submit: (api, values) =>
+                            api.patch<Object?>('/classes/$id', body: values),
+                      ),
+                    ),
             ),
             SectionTitle(l.instructors),
-            for (final i in asList(c['instructors']))
-              _member(context, ref, i, 'instructors', removable: supervisor),
-            if (supervisor)
-              OutlinedButton(
-                onPressed: () => _addMember(context, ref, 'instructors'),
-                child: Text(l.addInstructor),
-              ),
+            for (final m in classMembers(c, 'instructor'))
+              RowCard(icon: Icons.person, title: personName(m['user'])),
             SectionTitle(l.membersCount),
-            for (final m in asList(c['members']))
-              if (m['role'] == 'student')
-                _member(context, ref, asMap(m['user']), 'students'),
-            OutlinedButton(
-              onPressed: () => _addMember(context, ref, 'students'),
-              child: Text(l.addStudent),
-            ),
-            if (supervisor)
+            for (final m in students)
+              _student(context, ref, asMap(m['user']), manage: manage),
+            if (manage)
+              OutlinedButton(
+                onPressed: () => _addStudent(context, ref,
+                    {for (final m in students) '${m['userId']}'}),
+                child: Text(l.addStudent),
+              ),
+            // Deleting a class also deletes its lessons, tasks and records.
+            if (role == UserRole.admin)
               TextButton(
                 onPressed: () async {
                   final navigator = Navigator.of(context);

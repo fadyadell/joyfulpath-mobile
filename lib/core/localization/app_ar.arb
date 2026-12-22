@@ -141,6 +141,7 @@
   "newClass": "فصل جديد",
   "description": "الوصف",
   "gradeLevel": "المرحلة",
+  "academicYear": "سنة الخدمة (مثلاً 2026)",
   "maxStudents": "أقصى عدد",
   "membersCount": "المخدومين",
   "addStudent": "إضافة مخدوم",

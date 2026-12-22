@@ -432,6 +432,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gradeLevel => 'Grade';
 
   @override
+  String get academicYear => 'Academic year (e.g. 2026)';
+
+  @override
   String get maxStudents => 'Maximum children';
 
   @override

@@ -141,6 +141,7 @@
   "newClass": "New class",
   "description": "Description",
   "gradeLevel": "Grade",
+  "academicYear": "Academic year (e.g. 2026)",
   "maxStudents": "Maximum children",
   "membersCount": "Children",
   "addStudent": "Add a child",

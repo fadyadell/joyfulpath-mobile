@@ -935,6 +935,12 @@ abstract class AppLocalizations {
   /// **'المرحلة'**
   String get gradeLevel;
 
+  /// No description provided for @academicYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة الخدمة (مثلاً 2026)'**
+  String get academicYear;
+
   /// No description provided for @maxStudents.
   ///
   /// In ar, this message translates to:
