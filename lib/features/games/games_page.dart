@@ -8,8 +8,9 @@ import '../../shared/l10n.dart';
 import '../../shared/widgets/actions.dart';
 import '../../shared/widgets/tactile_button.dart';
 
-/// Memory match, the first of the web's games. The server decides and caps the
-/// reward (once per game per day).
+/// Memory match, the first of the web's games. A finished game is reported
+/// as `POST /games/start {gameType}` then `POST /games/:id/end {finalScore}`;
+/// the server turns the score into XP (score/10) and points (score/50).
 class GamesPage extends ConsumerStatefulWidget {
   const GamesPage({super.key});
 
