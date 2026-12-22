@@ -359,6 +359,29 @@ void main() {
       await tester.pumpAndSettle();
       sent(api, 'DELETE', '/events/e1/rsvp');
     });
+
+    testWidgets("a section's result does not cover the next section's add button",
+        (tester) async {
+      final api = fakeApi({
+        'GET /events': [event('e1', 0)],
+        'GET /events/rsvp': {'registeredEvents': <String>[]},
+      });
+      await openSection(tester, UserRole.admin, NavSection.events, api);
+      tester.view.physicalSize = const Size(400, 860); // a phone
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(ar.attend));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 750));
+      expect(find.text(ar.done), findsOneWidget, reason: 'snack bar shown');
+
+      GoRouter.of(tester.element(find.byType(NavigationBar)))
+          .go(NavSection.classes.path);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      expect(find.text(ar.newClass), findsOneWidget);
+    });
   });
 
   group('attendance', () {

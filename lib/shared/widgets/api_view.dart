@@ -165,6 +165,11 @@ Future<T?> openPage<T>(
     ));
 
 /// A section body with an optional "add" button.
+///
+/// Its own [ScaffoldMessenger] keeps the results of actions taken here in
+/// this page, above its button. Otherwise they show in the shell, over the
+/// bottom of the body, and stay there after moving to another section,
+/// covering that section's "add" button.
 class SectionScaffold extends StatelessWidget {
   const SectionScaffold({super.key, required this.child, this.onAdd});
 
@@ -172,15 +177,17 @@ class SectionScaffold extends StatelessWidget {
   final VoidCallback? onAdd;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: child,
-        floatingActionButton: onAdd == null
-            ? null
-            : FloatingActionButton(
-                tooltip: context.l.add,
-                onPressed: onAdd,
-                child: const Icon(Icons.add),
-              ),
+  Widget build(BuildContext context) => ScaffoldMessenger(
+        child: Scaffold(
+          body: child,
+          floatingActionButton: onAdd == null
+              ? null
+              : FloatingActionButton(
+                  tooltip: context.l.add,
+                  onPressed: onAdd,
+                  child: const Icon(Icons.add),
+                ),
+        ),
       );
 }
 
