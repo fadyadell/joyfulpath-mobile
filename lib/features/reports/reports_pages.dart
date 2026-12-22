@@ -112,58 +112,20 @@ class AnalyticsPage extends StatelessWidget {
       );
 }
 
-/// A parent's report per child, `GET /analytics/student/:id`.
+/// A parent's report per child: `GET /parent/children`, then the child's
+/// attendance and progress (`/parent/attendance`, `/parent/reports`).
+/// `/analytics/student/:id` refuses parents.
 class ChildReportsPage extends StatelessWidget {
   const ChildReportsPage({super.key});
 
   @override
   Widget build(BuildContext context) => ApiList(
-        path: '/parents/children',
+        path: '/parent/children',
+        select: (d) => d['children'],
         item: (context, child) => RowCard(
           icon: Icons.bar_chart,
           title: personName(child),
-          onTap: () => openPage(
-              context, personName(child), _ChildReport(id: '${child['id']}')),
+          onTap: () => StudentDetailPage.open(context, child),
         ),
-      );
-}
-
-class _ChildReport extends StatelessWidget {
-  const _ChildReport({required this.id});
-
-  final String id;
-
-  @override
-  Widget build(BuildContext context) => ApiView(
-        path: '/analytics/student/$id',
-        builder: (context, data) {
-          final l = context.l;
-          final d = asMap(data);
-          final overview = asMap(d['overview']);
-          final attendance = asMap(d['attendance']);
-          final learning = asMap(d['learning']);
-          return [
-            StatGrid({
-              l.xp: overview['totalXp'],
-              l.points: overview['totalPoints'],
-              l.streak: overview['currentStreak'],
-              l.attendanceRate: attendance['rate'],
-              l.stPresent: attendance['present'],
-              l.stAbsent: attendance['absent'],
-              l.tasksCompleted: learning['tasksCompleted'],
-              l.quizAverage: learning['quizAvgScore'],
-              l.achievements: learning['achievementsCount'],
-            }),
-            SectionTitle(l.navQuizzes),
-            for (final q in asList(d['recentQuizzes']))
-              RowCard(
-                title: '${asMap(q['quiz'])['title']}',
-                subtitle: joinParts([
-                  '${(q['percentage'] as num?)?.round() ?? 0}%',
-                  fmtDate(q['completedAt']),
-                ]),
-              ),
-          ];
-        },
       );
 }

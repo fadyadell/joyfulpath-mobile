@@ -70,10 +70,10 @@ class ParentDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiBlock(
-        path: '/parents/children',
+        path: '/parent/children',
         builder: (context, data) {
           final l = context.l;
-          final children = asList(data);
+          final children = asList(asMap(data)['children']);
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -84,9 +84,9 @@ class ParentDashboard extends StatelessWidget {
                   icon: Icons.child_care,
                   title: personName(child),
                   subtitle: joinParts([
+                    '${l.xp}: ${child['totalXp'] ?? 0}',
                     '${l.points}: ${child['totalPoints'] ?? 0}',
-                    '${l.attendanceRate}: '
-                        '${asMap(child['attendance'])['rate'] ?? 0}',
+                    '${l.streak}: ${child['currentStreak'] ?? 0}',
                   ]),
                   onTap: () => StudentDetailPage.open(context, child),
                 ),

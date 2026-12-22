@@ -63,7 +63,8 @@ class ChildrenProgressPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiList(
-        path: '/parents/children',
+        path: '/parent/children',
+        select: (d) => d['children'],
         item: (context, c) {
           final l = context.l;
           final level = asMap(c['currentLevel']);

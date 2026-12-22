@@ -41,7 +41,9 @@ class StorePage extends ConsumerWidget {
             type: FieldType.number, initial: r['stock']),
       ],
       submit: (api, values) {
+        // `type` is required on create; the app only makes plain items.
         final body = {
+          'type': 'item',
           for (final key in ['type', 'imageUrl', 'icon', 'descriptionAr'])
             if (r[key] != null) key: r[key],
           ...values,
