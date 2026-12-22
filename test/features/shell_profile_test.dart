@@ -92,6 +92,8 @@ void main() {
     await tester.pumpAndSettle();
 
     final patch = adapter.requests.singleWhere((r) => r.method == 'PATCH');
+    // There is no PATCH /users/me; the profile is saved by id.
+    expect(patch.path, '/users/${profile['id']}');
     expect(patch.data, {'displayName': 'New Name', 'email': null});
     expect((await store.loadAll()).single.user.displayName, 'New Name');
   });
@@ -144,6 +146,10 @@ void main() {
 
     reject = false;
     await submit('longenough1', 'longenough1');
+    final change = adapter.requests
+        .lastWhere((r) => r.path == '/auth/change-password');
+    expect(change.data,
+        {'password': 'longenough1', 'currentPassword': 'temp1234'});
     expect(find.text('أهلاً يا Name student'), findsOneWidget);
     expect((await store.loadAll()).single.user.forcePasswordChange, isFalse);
   });

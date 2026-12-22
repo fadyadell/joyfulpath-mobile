@@ -75,7 +75,7 @@ class AuthController extends Notifier<AuthState> {
   Future<void> signIn({
     required String username,
     required String password,
-    UserRole? role,
+    required UserRole role,
   }) async {
     final session = await ref
         .read(authRepositoryProvider)

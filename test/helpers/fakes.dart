@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:joyfulpath_mobile/core/auth/auth_user.dart';
 import 'package:joyfulpath_mobile/core/auth/session.dart';
@@ -39,10 +40,28 @@ Session sessionFor(UserRole role, {String? id}) => Session(
       ),
     );
 
+/// The real `POST /auth/login` shape: `user` has no `username` or
+/// `isProfileComplete`; those are claims in the JWT.
 Map<String, dynamic> loginJson(Session s) => {
-      'access_token': s.accessToken,
-      'user': s.user.toJson(),
+      'access_token': fakeJwt({
+        'sub': s.user.id,
+        'username': s.user.username,
+        'role': s.user.role.wire,
+        'isProfileComplete': s.user.isProfileComplete,
+      }),
+      'user': {
+        'id': s.user.id,
+        'role': s.user.role.wire,
+        'forcePasswordChange': s.user.forcePasswordChange,
+        'displayName': s.user.displayName,
+      },
     };
+
+String fakeJwt(Map<String, dynamic> claims) {
+  String part(Object o) =>
+      base64Url.encode(utf8.encode(jsonEncode(o))).replaceAll('=', '');
+  return '${part({'alg': 'HS256'})}.${part(claims)}.sig';
+}
 
 /// Dio adapter answering from a handler, so no network is touched.
 class FakeAdapter implements HttpClientAdapter {

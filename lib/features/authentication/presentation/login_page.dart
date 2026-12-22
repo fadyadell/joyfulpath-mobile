@@ -43,7 +43,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       await ref.read(authControllerProvider.notifier).signIn(
             username: _username.text,
             password: _password.text,
-            role: _role,
+            role: _role!,
           );
       // The router redirects on success.
     } catch (e) {
@@ -114,12 +114,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           (v == null || v.isEmpty) ? l10n.requiredField : null,
                     ),
                     const SizedBox(height: 16),
-                    DropdownButtonFormField<UserRole?>(
+                    DropdownButtonFormField<UserRole>(
                       initialValue: _role,
-                      decoration: InputDecoration(labelText: l10n.roleOptional),
+                      decoration: InputDecoration(labelText: l10n.role),
+                      validator: (v) => v == null ? l10n.requiredField : null,
                       items: [
-                        DropdownMenuItem(
-                            value: null, child: Text(l10n.roleAny)),
                         for (final r in UserRole.values)
                           DropdownMenuItem(
                               value: r, child: Text(roleLabel(l10n, r))),

@@ -28,7 +28,8 @@ void main() {
     await tester.tap(find.text('دخول'));
     await tester.pumpAndSettle();
 
-    expect(find.text('الحقل ده مطلوب'), findsNWidgets(2));
+    // Username, password and role are all required.
+    expect(find.text('الحقل ده مطلوب'), findsNWidgets(3));
     expect(adapter.requests, isEmpty);
   });
 
@@ -40,6 +41,7 @@ void main() {
 
     await tester.enterText(find.byType(TextFormField).at(0), 'fady');
     await tester.enterText(find.byType(TextFormField).at(1), 'bad');
+    await pickRole(tester, UserRole.student);
     await tester.tap(find.text('دخول'));
     await tester.pumpAndSettle();
 
@@ -57,6 +59,7 @@ void main() {
 
       await tester.enterText(find.byType(TextFormField).at(0), role.wire);
       await tester.enterText(find.byType(TextFormField).at(1), 'pw');
+      await pickRole(tester, role);
       await tester.tap(find.text('دخول'));
       await tester.pumpAndSettle();
 
@@ -91,4 +94,20 @@ void main() {
     expect(find.text('تسجيل الدخول'), findsOneWidget);
     expect(await store.loadAll(), isEmpty);
   });
+}
+
+const _roleAr = {
+  UserRole.admin: 'مسؤول',
+  UserRole.priest: 'أبونا',
+  UserRole.instructor: 'خادم',
+  UserRole.parent: 'ولي أمر',
+  UserRole.student: 'طالب',
+};
+
+/// The server refuses a login whose role does not match, so the form needs one.
+Future<void> pickRole(WidgetTester tester, UserRole role) async {
+  await tester.tap(find.byType(DropdownButtonFormField<UserRole>));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(_roleAr[role]!).last);
+  await tester.pumpAndSettle();
 }

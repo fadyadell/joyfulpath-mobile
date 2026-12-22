@@ -5,8 +5,10 @@ import '../../../core/auth/auth_controller.dart';
 
 /// The signed-in user's own account (apps/api/src/users, apps/api/src/auth):
 ///   GET   /users/me -> the public user row
-///   PATCH /users/me  partial UpdateProfileDto
-///   POST  /auth/change-password {currentPassword, newPassword}
+///   PATCH /users/:id  partial user fields (there is no PATCH /users/me)
+///   POST  /auth/change-password {password, currentPassword}. The server
+///         checks currentPassword when it is sent; the old token stays valid
+///         until it expires.
 class ProfileRepository {
   ProfileRepository(this._api);
 
@@ -15,12 +17,13 @@ class ProfileRepository {
   Future<Map<String, dynamic>> fetch() =>
       _api.get<Map<String, dynamic>>('/users/me');
 
-  Future<Map<String, dynamic>> update(Map<String, dynamic> changes) =>
-      _api.patch<Map<String, dynamic>>('/users/me', body: changes);
+  Future<Map<String, dynamic>> update(
+          String userId, Map<String, dynamic> changes) =>
+      _api.patch<Map<String, dynamic>>('/users/$userId', body: changes);
 
   Future<void> changePassword(String current, String next) =>
       _api.post<Object?>('/auth/change-password',
-          body: {'currentPassword': current, 'newPassword': next});
+          body: {'password': next, 'currentPassword': current});
 }
 
 final profileRepositoryProvider = Provider<ProfileRepository>(

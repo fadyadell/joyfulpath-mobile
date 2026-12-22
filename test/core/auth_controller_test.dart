@@ -67,6 +67,9 @@ void main() {
       final state = c.read(authControllerProvider);
       expect(state.status, AuthStatus.signedIn);
       expect(state.session!.user.role, role);
+      // username and isProfileComplete come from the token's claims.
+      expect(state.session!.user.username, role.wire);
+      expect(state.session!.user.isProfileComplete, isTrue);
       expect(await store.activeUserId(), session.user.id);
       // Username is trimmed and the picked role is forwarded for the server to check.
       final sent = adapter.requests.single.data as Map;
@@ -80,7 +83,7 @@ void main() {
         FakeAdapter((_) => jsonBody('{"message":"Invalid credentials"}', 401)));
     await settle(c);
     await expectLater(
-      c.read(authControllerProvider.notifier).signIn(username: 'x', password: 'y'),
+      c.read(authControllerProvider.notifier).signIn(username: 'x', password: 'y', role: UserRole.student),
       throwsA(isA<ApiException>()
           .having((e) => e.kind, 'kind', ApiErrorKind.unauthorized)),
     );

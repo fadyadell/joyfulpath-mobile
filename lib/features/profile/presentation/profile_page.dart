@@ -120,7 +120,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
     final auth = ref.read(authControllerProvider.notifier);
     try {
       final updated =
-          await ref.read(profileRepositoryProvider).update(changes);
+          await ref.read(profileRepositoryProvider).update(userId, changes);
       await auth.updateUser(userId,
           displayName: updated['displayName'] as String?);
       if (mounted) setState(() => _saved = updated);
