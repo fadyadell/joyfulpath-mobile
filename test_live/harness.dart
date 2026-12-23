@@ -114,7 +114,8 @@ class Live {
   bool Function(String line)? allow;
 
   /// Lets real network calls finish between frames: at least [min] rounds,
-  /// then until nothing has been in flight for three rounds.
+  /// then until nothing has been in flight for three rounds and nothing is
+  /// animating.
   Future<void> settle(WidgetTester tester, {int min = 4}) async {
     var idle = 0;
     // Long enough for a request held back for the throttle (up to a minute).
@@ -124,7 +125,10 @@ class Live {
           () => Future<void>.delayed(const Duration(milliseconds: 60)));
       await tester.pump(const Duration(milliseconds: 50));
       idle = inFlight == 0 ? idle + 1 : 0;
-      if (i >= min && idle >= 3) return;
+      // Quiet, and no animation (a page closing after its request) running;
+      // a spinner that never stops is given up on after a while.
+      final animating = tester.binding.transientCallbackCount > 0;
+      if (i >= min && idle >= 3 && (!animating || idle >= 12)) return;
     }
     if (inFlight > 0) failures.add('[$step] $inFlight requests still open');
   }

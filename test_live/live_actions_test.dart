@@ -18,6 +18,7 @@ import 'package:joyfulpath_mobile/core/routing/nav_items.dart';
 import 'package:joyfulpath_mobile/core/utils/role_label.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../test/features/login_flow_test.dart' show pickRole;
 import 'harness.dart';
 
 const seedClass = String.fromEnvironment('LIVE_CLASS',
@@ -60,6 +61,7 @@ void main() {
         reason: 'login failed: ${s.failures}');
     final first = 'Live$stamp';
     final username = 'live_$stamp';
+    String? resetTo;
 
     await s.run(t, 'create user', () async {
       await s.open(t, NavSection.users);
@@ -92,6 +94,15 @@ void main() {
       await menu(ar.resetPassword);
       await s.tap(t, find.text(ar.confirmAction).last); // confirm
       expect(find.text(ar.temporaryPassword), findsOneWidget);
+      resetTo = t
+          .widget<SelectableText>(find.descendant(
+              of: find.byType(AlertDialog),
+              matching: find.byType(SelectableText)))
+          .data!
+          .split('\n')[1]
+          .split(': ')
+          .last
+          .trim();
       await s.tap(t, find.text(ar.confirmAction).last); // close credentials
       await menu(ar.disable);
       expect(inCard(row, find.textContaining(ar.disabled)), findsOneWidget);
@@ -129,6 +140,17 @@ void main() {
       await fill(t, 'stock', '5');
       await s.save(t);
       await reveal(t, find.text(rewardTitle));
+    });
+
+    await s.run(t, 'the new user signs in with the reset password', () async {
+      expect(resetTo, isNotNull, reason: 'the reset step failed');
+      await s.tap(t, find.byTooltip(ar.signOut));
+      await t.enterText(find.byType(TextFormField).at(0), username);
+      await t.enterText(find.byType(TextFormField).at(1), resetTo!);
+      await pickRole(t, UserRole.student);
+      await s.tap(t, find.text('دخول'));
+      // A temporary password has to be changed before anything else.
+      expect(find.text(ar.mustChangePassword), findsOneWidget);
     });
 
     await s.finish(t, 'admin');
@@ -367,6 +389,22 @@ void main() {
       await s.tap(t, find.text(ar.save).last);
       expect(find.text(ar.markAttendance), findsWidgets,
           reason: 'back on the class page');
+    });
+
+    await s.run(t, "reply to the student's prayer and mark it answered",
+        () async {
+      await s.open(t, NavSection.prayers);
+      final row = find.text(prayerText);
+      await reveal(t, row);
+      await s.tap(t, inCard(row, find.byType(PopupMenuButton<String>)));
+      await s.tap(t, find.text(ar.reply).last);
+      await fill(t, 'response', 'نصلي معاك');
+      await s.save(t);
+      await reveal(t, row);
+      await s.tap(t, inCard(row, find.byType(PopupMenuButton<String>)));
+      await s.tap(t, find.text(ar.markAnswered).last);
+      await reveal(t, row);
+      expect(inCard(row, find.byIcon(Icons.check_circle)), findsOneWidget);
     });
 
     await s.finish(t, 'instructor review');
