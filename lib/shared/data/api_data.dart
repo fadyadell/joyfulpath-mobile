@@ -1,13 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/auth/auth_controller.dart';
 
 /// Any `GET` on the backend, keyed by path (with query string). Reloads when
-/// the active account changes; screens offer their own retry.
+/// the active account changes; screens offer their own retry. Once signed
+/// out it waits instead of calling without a token (a 401) while the router
+/// leaves the screen.
 final apiGetProvider = FutureProvider.autoDispose.family<Object?, String>(
   (ref, path) {
-    ref.watch(authControllerProvider.select((s) => s.session?.user.id));
+    final user =
+        ref.watch(authControllerProvider.select((s) => s.session?.user.id));
+    if (user == null) return Completer<Object?>().future;
     return ref.watch(apiClientProvider).get<Object?>(path);
   },
   retry: (_, _) => null,

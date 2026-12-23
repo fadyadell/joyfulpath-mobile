@@ -34,4 +34,18 @@ void main() {
     expect(find.byTooltip('رجوع'), findsNothing);
     expect(find.text(ar.navPrayers), findsWidgets);
   });
+
+  testWidgets('signing out does not reload the open section without a token',
+      (tester) async {
+    final api = fakeApi({'GET /store/rewards': <Object>[]});
+    await openSection(tester, UserRole.admin, NavSection.rewards, api);
+    final before = api.requests.length;
+
+    await tester.tap(find.byTooltip(ar.signOut));
+    await tester.pumpAndSettle();
+    expect(find.text('دخول'), findsOneWidget, reason: 'back on login');
+    expect(
+        api.requests.skip(before).map((r) => '${r.method} ${r.path}'),
+        ['POST /auth/logout']);
+  });
 }
