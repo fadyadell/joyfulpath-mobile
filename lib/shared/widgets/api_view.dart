@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/error_text.dart';
+import '../bidi.dart';
 import '../data/api_data.dart';
 import '../l10n.dart';
 import 'state_views.dart';
@@ -94,7 +95,7 @@ class RowCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
         child: ListTile(
           leading: icon == null ? null : Icon(icon),
-          title: Text(title),
+          title: BidiText(title),
           subtitle: (subtitle ?? '').isEmpty ? null : Text(subtitle!),
           trailing: trailing,
           onTap: onTap,
@@ -110,7 +111,7 @@ class SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
-        child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+        child: BidiText(text, style: Theme.of(context).textTheme.titleMedium),
       );
 }
 

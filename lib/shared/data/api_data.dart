@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/auth/auth_controller.dart';
+import '../bidi.dart';
 
 /// Any `GET` on the backend, keyed by path (with query string). Reloads when
 /// the active account changes; screens offer their own retry. Once signed
@@ -41,8 +42,9 @@ String fmtDate(Object? iso) {
   return d == null ? '' : '${d.day}/${d.month}/${d.year}';
 }
 
-/// Joins the non-empty parts of a subtitle.
+/// Joins the non-empty parts of a subtitle. Each part is isolated, so English
+/// data keeps its own word order inside an Arabic line.
 String joinParts(List<Object?> parts) => parts
     .where((p) => p != null && '$p'.isNotEmpty)
-    .map((p) => '$p')
+    .map((p) => isolate('$p'))
     .join(' · ');
